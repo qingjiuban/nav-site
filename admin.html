@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内容控制台</title>
+<style>
+:root{--bg:#0e1220;--panel:#161d2e;--panel2:#1d2638;--bg2:#0b1019;--border:#2b3550;--text:#e9edf7;--muted:#8b96ad;--accent:#4f8cff;--ok:#3ecf8e;--warn:#f5a623;--danger:#ff5d5d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:baseline;gap:8px;margin-right:4px}
+h1{font-size:16px}
+.sub{color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.tabs{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.tab{border:none;background:transparent;color:var(--muted);padding:7px 14px;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff}
+.dirty{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--warn)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.btn{border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;background:var(--accent);color:#fff;font-family:inherit;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.danger{background:transparent;border:1px solid var(--danger);color:var(--danger)}
+.btn.mini{padding:5px 10px;font-size:12px}
+.icon-btn{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:7px;padding:4px 9px;font-size:12px;cursor:pointer;font-family:inherit}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+.icon-btn.del:hover{color:var(--danger);border-color:var(--danger)}
+.menu{position:relative}
+.menu-list{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:6px;min-width:210px;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.menu.open .menu-list{display:block}
+.menu-list button{display:block;width:100%;text-align:left;border:none;background:transparent;color:var(--text);padding:9px 10px;font-size:13px;border-radius:7px;cursor:pointer;font-family:inherit}
+.menu-list button:hover{background:var(--panel)}
+.workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 420px}
+.editor{overflow-y:auto;padding:16px 20px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+h3{font-size:14px;display:flex;align-items:center;gap:8px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 11px;font-size:14px;outline:none;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.field{margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:6px}
+.tag{font-size:11px;padding:2px 8px;border-radius:9px;background:var(--panel2);border:1px solid var(--border);color:var(--muted)}
+.chips-wrap{position:sticky;top:-16px;z-index:6;background:var(--bg);padding:10px 0;margin:-10px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;white-space:nowrap;font-size:13px;font-family:inherit}
+.chip .cnt{font-size:11px;color:var(--muted)}
+.chip.active{border-color:var(--accent);background:rgba(79,140,255,.14)}
+.chip.active .cnt{color:var(--accent)}
+.chip.add{border-style:dashed;color:var(--muted)}
+.cat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.link-card{background:var(--panel2);border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.link-head{display:flex;align-items:center;gap:8px;padding:11px 12px}
+.lt{flex:1;min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.type-badge{font-size:10.5px;padding:2px 8px;border-radius:9px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.type-badge.t-bawang{border-color:var(--warn);color:var(--warn)}
+.type-badge.t-actions{border-color:var(--accent);color:var(--accent)}
+.type-badge.t-url{border-color:var(--ok);color:var(--ok)}
+.link-body{padding:4px 12px 12px;border-top:1px solid var(--border)}
+details.style{margin:4px 0 12px;border:1px solid var(--border);border-radius:9px;padding:9px 11px;background:var(--bg2)}
+details.style summary{font-size:12.5px;color:var(--muted);font-weight:500}
+details.style[open] summary{margin-bottom:10px}
+.act{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:10px;margin-bottom:8px}
+.act-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.act-head .n{font-size:12px;color:var(--muted)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.toggle input{width:auto}
+.empty{color:var(--muted);font-size:13px;padding:18px;text-align:center;border:1px dashed var(--border);border-radius:10px}
+#jsonArea{min-height:440px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.6;resize:vertical}
+.preview-panel{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-left:1px solid var(--border)}
+.pv-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.pv-bar b{font-size:13px}
+.pv-bar .hint{margin:0;font-size:11px}
+#previewFrame{flex:1;min-height:0;width:100%;border:0;background:#fff}
+.pv-close{display:none}
+.fab{display:none;position:fixed;right:16px;bottom:18px;z-index:60;border:none;border-radius:999px;padding:12px 20px;font-size:14px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(79,140,255,.4);font-family:inherit}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:11px 18px;border-radius:10px;font-size:13px;max-width:86vw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:var(--ok)}
+.toast.err{border-color:var(--danger)}
+@media (max-width:1099px){
+.workspace{display:block;height:100%}
+.editor{height:100%}
+.g2{grid-template-columns:1fr}
+input,textarea,select{font-size:16px}
+.preview-panel{position:fixed;inset:0;z-index:80;display:none;border-left:none}
+.preview-panel.open{display:flex}
+.pv-close{display:inline-flex}
+.fab{display:block}
+.chips-wrap{top:-16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1>内容控制台</h1><span class="sub">保存后前台立即生效</span></div>
+    <div class="tabs">
+      <button class="tab active" id="tabContent">内容</button>
+      <button class="tab" id="tabJson">JSON</button>
+    </div>
+    <span class="spacer"></span>
+    <span class="dirty" id="dirtyBadge" style="display:none"><span class="dot"></span>未保存</span>
+    <button class="btn" id="saveBtn">保存并发布</button>
+    <div class="menu" id="moreMenu">
+      <button class="btn ghost" id="moreBtn">更多 ▾</button>
+      <div class="menu-list">
+        <button id="reloadBtn">放弃修改，重新载入</button>
+        <button id="resetBtn">回退上一版（服务端备份）</button>
+        <button id="exportBtn">导出 JSON</button>
+        <button id="importBtn">导入 JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main class="editor">
+      <div id="contentPane">
+        <details class="card" open>
+          <summary>站点信息</summary>
+          <div class="g2" style="margin-top:12px">
+            <div class="field"><label>站点标题</label><input id="siteTitle" type="text"></div>
+            <div class="field"><label>副标题</label><input id="siteSubtitle" type="text"></div>
+          </div>
+        </details>
+
+        <div class="chips-wrap"><div class="chips" id="catChips"></div></div>
+
+        <div class="card">
+          <div class="cat-head">
+            <h3>当前分类 <span class="tag" id="catTag">未选择</span></h3>
+            <div class="row">
+              <button class="icon-btn" id="catUp" title="分类上移">↑</button>
+              <button class="icon-btn" id="catDown" title="分类下移">↓</button>
+              <button class="btn danger mini" id="delCat">删除分类</button>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="field"><label>分类 ID（英文；takeout / group / card 为特殊渲染，勿随意改）</label><input id="catId" type="text"></div>
+            <div class="field"><label>分类名称</label><input id="catTitle" type="text"></div>
+          </div>
+          <div class="field"><label>分类描述</label><input id="catDesc" type="text"></div>
+          <div class="hint" id="catHint"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-head">
+            <h3>链接 / 入口</h3>
+            <button class="btn ghost mini" id="addLink">+ 新增链接</button>
+          </div>
+          <div id="linkList"></div>
+        </div>
+      </div>
+
+      <div id="jsonPane" style="display:none">
+        <div class="card">
+          <div class="sec-head">
+            <h3>JSON 数据</h3>
+            <div class="row">
+              <button class="btn ghost mini" id="formatJsonBtn">格式化</button>
+              <button class="btn mini" id="applyJsonBtn">应用到编辑器</button>
+            </div>
+          </div>
+          <textarea id="jsonArea" spellcheck="false"></textarea>
+          <div class="hint">直接编辑完整数据结构；应用后仍需点「保存并发布」才会生效。</div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="preview-panel" id="previewPanel">
+      <div class="pv-bar">
+        <b>前台预览</b><span class="hint">保存后自动刷新</span>
+        <span class="spacer"></span>
+        <button class="btn ghost mini" id="pvRefresh">刷新</button>
+        <a class="btn ghost mini" href="/" target="_blank">新窗口</a>
+        <button class="btn ghost mini pv-close" id="pvClose">关闭</button>
+      </div>
+      <iframe id="previewFrame" src="/" title="前台预览"></iframe>
+    </aside>
+  </div>
+</div>
+
+<button class="fab" id="previewFab">预览</button>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="application/json,.json" style="display:none">
+
+<script>
+const $ = id => document.getElementById(id);
+let data = null;
+let currentCat = 0;
+let dirty = false;
+let saving = false;
+let activeTab = "content";
+let toastTimer = null;
+const uiState = new WeakMap();
+
+function ui(o){
+  let s = uiState.get(o);
+  if (!s){ s = { collapsed: false, styleOpen: false }; uiState.set(o, s); }
+  return s;
+}
+
+function toast(text, kind){
+  const t = $("toast");
+  t.textContent = text;
+  t.className = "toast show " + (kind || "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = "toast"; }, 3200);
+}
+
+function markDirty(){ dirty = true; $("dirtyBadge").style.display = "inline-flex"; }
+function clearDirty(){ dirty = false; $("dirtyBadge").style.display = "none"; }
+
+function normalize(d){
+  if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("数据必须是对象");
+  if (!d.site || typeof d.site !== "object") d.site = { title: "", subtitle: "" };
+  if (!Array.isArray(d.categories)) d.categories = [];
+  d.categories.forEach(c => { if (!Array.isArray(c.links)) c.links = []; });
+  return d;
+}
+
+async function load(){
+  const r = await fetch("/api/data", { cache: "no-store" });
+  if (!r.ok) throw new Error("读取失败 HTTP " + r.status);
+  data = normalize(await r.json());
+  currentCat = 0;
+  clearDirty();
+  renderAll();
+  refreshPreview();
+}
+
+function renderAll(){
+  $("siteTitle").value = data.site.title || "";
+  $("siteSubtitle").value = data.site.subtitle || "";
+  renderChips();
+  renderCatEditor();
+  renderLinks();
+  if (activeTab === "json") $("jsonArea").value = JSON.stringify(data, null, 2);
+}
+
+function renderChips(){
+  const box = $("catChips");
+  box.innerHTML = "";
+  data.categories.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (i === currentCat ? " active" : "");
+    const name = document.createElement("span");
+    name.textContent = c.title || c.id || "(未命名)";
+    const cnt = document.createElement("span");
+    cnt.className = "cnt";
+    cnt.textContent = (c.links || []).length;
+    b.appendChild(name); b.appendChild(cnt);
+    b.onclick = () => { currentCat = i; renderChips(); renderCatEditor(); renderLinks(); };
+    box.appendChild(b);
+  });
+  const add = document.createElement("button");
+  add.className = "chip add";
+  add.textContent = "+ 新增分类";
+  add.onclick = addCategory;
+  box.appendChild(add);
+}
+
+function addCategory(){
+  let n = 1;
+  while (data.categories.some(c => c.id === "cat" + n)) n++;
+  data.categories.push({ id: "cat" + n, title: "新分类", desc: "", links: [] });
+  currentCat = data.categories.length - 1;
+  markDirty();
+  renderChips(); renderCatEditor(); renderLinks();
+}
+
+function catHintText(c){
+  const hints = {
+    takeout: "外卖优惠为特殊渲染：勾选「霸王餐」的链接显示为三按钮福利卡；其余显示为平台卡（theme 可选 meituan / taobao / jd）。",
+    group: "团购优惠为特殊渲染：链接显示为图片式跳转卡，可加 extras 附加说明入口。",
+    card: "流量卞分类：添加链接后前台显示为整卡跳转。"
+  };
+  return hints[c.id] || "普通分类：每个链接显示为整卡跳转，使用「跳转 URL」或第一个入口按钮的地址。";
+}
+
+function renderCatEditor(){
+  const c = data.categories[currentCat];
+  const has = !!c;
+  ["catId", "catTitle", "catDesc", "delCat", "addLink", "catUp", "catDown"].forEach(id => { $(id).disabled = !has; });
+  if (!has){
+    $("catId").value = ""; $("catTitle").value = ""; $("catDesc").value = "";
+    $("catTag").textContent = "未选择";
+    $("catHint").textContent = "上方新增或选择一个分类开始编辑。";
+    return;
+  }
+  $("catId").value = c.id || "";
+  $("catTitle").value = c.title || "";
+  $("catDesc").value = c.desc || "";
+  $("catTag").textContent = (c.id || "-") + " · 第 " + (currentCat + 1) + "/" + data.categories.length + " 个";
+  $("catUp").disabled = currentCat === 0;
+  $("catDown").disabled = currentCat === data.categories.length - 1;
+  $("catHint").textContent = catHintText(c);
+}
+
+function moveCat(dir){
+  const j = currentCat + dir;
+  if (j < 0 || j >= data.categories.length) return;
+  [data.categories[currentCat], data.categories[j]] = [data.categories[j], data.categories[currentCat]];
+  currentCat = j;
+  markDirty();
+  renderChips(); renderCatEditor();
+}
+
+function typeOf(link){
+  if (link.bawang) return ["霸王餐", "t-bawang"];
+  if (Array.isArray(link.actions) && link.actions.length) return ["多入口", "t-actions"];
+  if (link.url) return ["跳转卡", "t-url"];
+  return ["未配置", ""];
+}
+
+function renderLinks(){
+  const box = $("linkList");
+  box.innerHTML = "";
+  const c = data.categories[currentCat];
+  if (!c){ box.innerHTML = '<div class="empty">请先选择分类</div>'; return; }
+  if (!c.links.length){ box.innerHTML = '<div class="empty">暂无链接，点右上「+ 新增链接」</div>'; return; }
+  c.links.forEach((l, li) => box.appendChild(linkCard(c, l, li)));
+}
+
+function linkCard(cat, link, li){
+  const st = ui(link);
+  const card = document.createElement("div");
+  card.className = "link-card";
+
+  const head = document.createElement("div");
+  head.className = "link-head";
+  const fold = document.createElement("button");
+  fold.className = "icon-btn";
+  fold.textContent = st.collapsed ? "▸" : "▾";
+  fold.title = "展开 / 收起";
+  const t = document.createElement("span");
+  t.className = "lt";
+  t.textContent = "#" + (li + 1) + " " + (link.title || "(未命名)");
+  const badge = document.createElement("span");
+  const [tn, tc] = typeOf(link);
+  badge.className = "type-badge " + tc;
+  badge.textContent = tn;
+  const ops = document.createElement("div");
+  ops.className = "row";
+  ops.style.flexWrap = "nowrap";
+  const up = document.createElement("button");
+  up.className = "icon-btn"; up.textContent = "↑"; up.title = "上移";
+  up.onclick = () => { if (li > 0){ [cat.links[li-1], cat.links[li]] = [cat.links[li], cat.links[li-1]]; markDirty(); renderLinks(); } };
+  const down = document.createElement("button");
+  down.className = "icon-btn"; down.textContent = "↓"; down.title = "下移";
+  down.onclick = () => { if (li < cat.links.length - 1){ [cat.links[li+1], cat.links[li]] = [cat.links[li], cat.links[li+1]]; markDirty(); renderLinks(); } };
+  const del = document.createElement("button");
+  del.className = "icon-btn del"; del.textContent = "删除";
+  del.onclick = () => { if (confirm("删除链接「" + (link.title || "未命名") + "」？")){ cat.links.splice(li, 1); markDirty(); renderLinks(); renderChips(); } };
+  ops.appendChild(up); ops.appendChild(down); ops.appendChild(del);
+  head.appendChild(fold); head.appendChild(t); head.appendChild(badge); head.appendChild(ops);
+  card.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className = "link-body";
+  body.style.display = st.collapsed ? "none" : "";
+  fold.onclick = () => {
+    st.collapsed = !st.collapsed;
+    body.style.display = st.collapsed ? "none" : "";
+    fold.textContent = st.collapsed ? "▸" : "▾";
+  };
+
+  const refreshBadge = () => { const [n2, c2] = typeOf(link); badge.textContent = n2; badge.className = "type-badge " + c2; };
+
+  const g = document.createElement("div");
+  g.className = "g2";
+  g.style.marginTop = "12px";
+  g.appendChild(field("标题", link.title, v => { link.title = v; t.textContent = "#" + (li+1) + " " + (v || "(未命名)"); markDirty(); }));
+  g.appendChild(field("描述", link.desc, v => { link.desc = v; markDirty(); }));
+  body.appendChild(g);
+
+  body.appendChild(field("跳转 URL（整卡跳转用；多入口卡可留空）", link.url, v => { link.url = v; refreshBadge(); markDirty(); }));
+
+  const style = document.createElement("details");
+  style.className = "style";
+  style.open = st.styleOpen;
+  style.ontoggle = () => { st.styleOpen = style.open; };
+  const sm = document.createElement("summary");
+  sm.textContent = "样式与标记（theme / tag / 副标题 / 霸王餐 / HOT）";
+  style.appendChild(sm);
+  const sg = document.createElement("div");
+  sg.className = "g2";
+  sg.appendChild(selectField("主题 theme", link.theme || "", [["", "(无)"], ["meituan", "meituan 美团"], ["taobao", "taobao 淘宝"], ["jd", "jd 京东"]], v => { if (v) link.theme = v; else delete link.theme; markDirty(); }));
+  sg.appendChild(field("标签 tag（如 热门 / 红包）", link.tag, v => { link.tag = v; markDirty(); }));
+  style.appendChild(sg);
+  style.appendChild(field("副标题 sub（霸王餐卡用）", link.sub, v => { link.sub = v; markDirty(); }));
+  const tg = document.createElement("div");
+  tg.className = "row";
+  tg.appendChild(toggle("霸王餐样式 bawang", !!link.bawang, v => { if (v) link.bawang = true; else delete link.bawang; refreshBadge(); markDirty(); }));
+  tg.appendChild(toggle("HOT 标记", !!link.hot, v => { if (v) link.hot = true; else delete link.hot; markDirty(); }));
+  style.appendChild(tg);
+  body.appendChild(style);
+
+  const ah = document.createElement("div");
+  ah.className = "sec-head";
+  ah.style.marginBottom = "8px";
+  const ahTitle = document.createElement("h3");
+  ahTitle.style.fontSize = "13px";
+  ahTitle.textContent = "入口按钮（actions）";
+  const addA = document.createElement("button");
+  addA.className = "btn ghost mini";
+  addA.textContent = "+ 加入口";
+  addA.onclick = () => {
+    if (!Array.isArray(link.actions)) link.actions = [];
+    link.actions.push({ label: "入口" + (link.actions.length + 1), url: "" });
+    refreshBadge(); markDirty(); renderLinks();
+  };
+  ah.appendChild(ahTitle); ah.appendChild(addA);
+  body.appendChild(ah);
+  (link.actions || []).forEach((a, ai) => body.appendChild(actionRow(link, a, ai, refreshBadge)));
+
+  const eh = document.createElement("div");
+  eh.className = "sec-head";
+  eh.style.margin = "12px 0 8px";
+  const ehTitle = document.createElement("h3");
+  ehTitle.style.fontSize = "13px";
+  ehTitle.textContent = "附加信息（extras）";
+  const addE = document.createElement("button");
+  addE.className = "btn ghost mini";
+  addE.textContent = "+ 加附加项";
+  addE.onclick = () => {
+    if (!Array.isArray(link.extras)) link.extras = [];
+    link.extras.push({ title: "附加信息", desc: "", url: "" });
+    markDirty(); renderLinks();
+  };
+  eh.appendChild(ehTitle); eh.appendChild(addE);
+  body.appendChild(eh);
+  (link.extras || []).forEach((x, xi) => body.appendChild(extraRow(link, x, xi)));
+
+  card.appendChild(body);
+  return card;
+}
+
+function actionRow(link, action, ai, refreshBadge){
+  const box = document.createElement("div");
+  box.className = "act";
+  const head = document.createElement("div");
+  head.className = "act-head";
+  const n = document.createElement("span");
+  n.className = "n";
+  n.textContent = "入口 " + (ai + 1);
+  const ops = document.createElement("div");
+  ops.className = "row";
+  ops.style.flexWrap = "nowrap";
+  const up = document.createElement("button");
+  up.className = "icon-btn"; up.textContent = "↑";
+  up.onclick = () => { if (ai > 0){ [link.actions[ai-1], link.actions[ai]] = [link.actions[ai], link.actions[ai-1]]; markDirty(); renderLinks(); } };
+  const down = document.createElement("button");
+  down.className = "icon-btn"; down.textContent = "↓";
+  down.onclick = () => { if (ai < link.actions.length - 1){ [link.actions[ai+1], link.actions[ai]] = [link.actions[ai], link.actions[ai+1]]; markDirty(); renderLinks(); } };
+  const del = document.createElement("button");
+  del.className = "icon-btn del"; del.textContent = "删除";
+  del.onclick = () => {
+    link.actions.splice(ai, 1);
+    if (link.actions.length === 0) delete link.actions;
+    refreshBadge(); markDirty(); renderLinks();
+  };
+  ops.appendChild(up); ops.appendChild(down); ops.appendChild(del);
+  head.appendChild(n); head.appendChild(ops);
+  box.appendChild(head);
+  const g = document.createElement("div");
+  g.className = "g2";
+  g.appendChild(field("按钮文字", action.label, v => { action.label = v; markDirty(); }));
+  g.appendChild(field("说明 desc（可空）", action.desc, v => { action.desc = v; markDirty(); }));
+  box.appendChild(g);
+  box.appendChild(field("链接 URL", action.url, v => { action.url = v; markDirty(); }));
+  return box;
+}
+
+function extraRow(link, extra, xi){
+  const box = document.createElement("div");
+  box.className = "act";
+  const head = document.createElement("div");
+  head.className = "act-head";
+  const n = document.createElement("span");
+  n.className = "n";
+  n.textContent = "附加项 " + (xi + 1);
+  const del = document.createElement("button");
+  del.className = "icon-btn del"; del.textContent = "删除";
+  del.onclick = () => {
+    link.extras.splice(xi, 1);
+    if (link.extras.length === 0) delete link.extras;
+    markDirty(); renderLinks();
+  };
+  head.appendChild(n); head.appendChild(del);
+  box.appendChild(head);
+  const g = document.createElement("div");
+  g.className = "g2";
+  g.appendChild(field("标题", extra.title, v => { extra.title = v; markDirty(); }));
+  g.appendChild(field("描述", extra.desc, v => { extra.desc = v; markDirty(); }));
+  box.appendChild(g);
+  box.appendChild(field("链接 URL", extra.url, v => { extra.url = v; markDirty(); }));
+  return box;
+}
+
+function field(labelText, value, onChange){
+  const wrap = document.createElement("div");
+  wrap.className = "field";
+  const l = document.createElement("label");
+  l.textContent = labelText;
+  const i = document.createElement("input");
+  i.type = "text";
+  i.value = value == null ? "" : value;
+  i.oninput = () => onChange(i.value);
+  wrap.appendChild(l); wrap.appendChild(i);
+  return wrap;
+}
+
+function selectField(labelText, value, options, onChange){
+  const wrap = document.createElement("div");
+  wrap.className = "field";
+  const l = document.createElement("label");
+  l.textContent = labelText;
+  const s = document.createElement("select");
+  options.forEach(([v, text]) => {
+    const o = document.createElement("option");
+    o.value = v; o.textContent = text;
+    s.appendChild(o);
+  });
+  s.value = value;
+  s.onchange = () => onChange(s.value);
+  wrap.appendChild(l); wrap.appendChild(s);
+  return wrap;
+}
+
+function toggle(labelText, checked, onChange){
+  const l = document.createElement("label");
+  l.className = "toggle";
+  const i = document.createElement("input");
+  i.type = "checkbox";
+  i.checked = checked;
+  i.onchange = () => onChange(i.checked);
+  l.appendChild(i);
+  l.appendChild(document.createTextNode(labelText));
+  return l;
+}
+
+function validate(){
+  const errs = [];
+  const seen = new Set();
+  data.categories.forEach((c, i) => {
+    const id = (c.id || "").trim();
+    const name = "分类 " + (i + 1) + (c.title ? "「" + c.title + "」" : "");
+    if (!id) errs.push(name + " 缺少 ID");
+    else if (/\s/.test(id)) errs.push(name + " 的 ID 含空格");
+    else if (seen.has(id)) errs.push("分类 ID 重复：" + id);
+    seen.add(id);
+    if (!(c.title || "").trim()) errs.push(name + " 缺少名称");
+  });
+  return errs;
+}
+
+async function save(){
+  if (saving || !data) return;
+  const errs = validate();
+  if (errs.length){ toast(errs[0], "err"); return; }
+  saving = true;
+  const btn = $("saveBtn");
+  btn.disabled = true;
+  btn.textContent = "保存中…";
+  try {
+    const r = await fetch("/api/data", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
+    clearDirty();
+    toast("已保存，前台已更新", "ok");
+    refreshPreview();
+  } catch (e) {
+    toast("保存失败：" + e.message, "err");
+  } finally {
+    saving = false;
+    btn.disabled = false;
+    btn.textContent = "保存并发布";
+  }
+}
+
+async function resetBackup(){
+  if (!confirm("回退到上一版数据？当前未保存的修改会丢失。")) return;
+  try {
+    const r = await fetch("/api/reset", { method: "POST" });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
+    await load();
+    toast("已回退上一版", "ok");
+  } catch (e) {
+    toast("回退失败：" + e.message, "err");
+  }
+}
+
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "nav-data-" + new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-") + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function switchTab(name){
+  activeTab = name;
+  $("tabContent").className = "tab" + (name === "content" ? " active" : "");
+  $("tabJson").className = "tab" + (name === "json" ? " active" : "");
+  $("contentPane").style.display = name === "content" ? "" : "none";
+  $("jsonPane").style.display = name === "json" ? "" : "none";
+  if (name === "json") $("jsonArea").value = JSON.stringify(data, null, 2);
+}
+
+function applyJson(){
+  try {
+    const obj = JSON.parse($("jsonArea").value);
+    data = normalize(obj);
+    currentCat = 0;
+    markDirty();
+    renderAll();
+    switchTab("content");
+    toast("已应用 JSON，记得点保存并发布", "ok");
+  } catch (e) {
+    toast("JSON 无效：" + e.message, "err");
+  }
+}
+
+function refreshPreview(){
+  $("previewFrame").src = "/?t=" + Date.now();
+}
+
+$("siteTitle").oninput = e => { data.site.title = e.target.value; markDirty(); };
+$("siteSubtitle").oninput = e => { data.site.subtitle = e.target.value; markDirty(); };
+$("catId").oninput = e => {
+  const c = data.categories[currentCat];
+  if (c){ c.id = e.target.value.trim(); $("catTag").textContent = (c.id || "-") + " · 第 " + (currentCat+1) + "/" + data.categories.length + " 个"; $("catHint").textContent = catHintText(c); markDirty(); }
+};
+$("catTitle").oninput = e => { const c = data.categories[currentCat]; if (c){ c.title = e.target.value; markDirty(); renderChips(); } };
+$("catDesc").oninput = e => { const c = data.categories[currentCat]; if (c){ c.desc = e.target.value; markDirty(); } };
+$("catUp").onclick = () => moveCat(-1);
+$("catDown").onclick = () => moveCat(1);
+$("delCat").onclick = () => {
+  const c = data.categories[currentCat];
+  if (!c) return;
+  if (!confirm("删除分类「" + (c.title || c.id) + "」及其下所有链接？")) return;
+  data.categories.splice(currentCat, 1);
+  currentCat = Math.max(0, Math.min(currentCat, data.categories.length - 1));
+  markDirty();
+  renderChips(); renderCatEditor(); renderLinks();
+};
+$("addLink").onclick = () => {
+  const c = data.categories[currentCat];
+  if (!c) return;
+  c.links.push({ title: "新入口", desc: "", url: "" });
+  markDirty();
+  renderLinks(); renderChips();
+};
+$("saveBtn").onclick = save;
+$("tabContent").onclick = () => switchTab("content");
+$("tabJson").onclick = () => switchTab("json");
+$("applyJsonBtn").onclick = applyJson;
+$("formatJsonBtn").onclick = () => {
+  try { $("jsonArea").value = JSON.stringify(JSON.parse($("jsonArea").value), null, 2); }
+  catch (e) { toast("JSON 无效：" + e.message, "err"); }
+};
+$("moreBtn").onclick = () => $("moreMenu").classList.toggle("open");
+document.addEventListener("click", e => { if (!$("moreMenu").contains(e.target)) $("moreMenu").classList.remove("open"); });
+$("reloadBtn").onclick = async () => {
+  $("moreMenu").classList.remove("open");
+  if (dirty && !confirm("放弃未保存的修改？")) return;
+  try { await load(); toast("已重新载入", "ok"); }
+  catch (e) { toast("载入失败：" + e.message, "err"); }
+};
+$("resetBtn").onclick = () => { $("moreMenu").classList.remove("open"); resetBackup(); };
+$("exportBtn").onclick = () => { $("moreMenu").classList.remove("open"); exportJSON(); };
+$("importBtn").onclick = () => { $("moreMenu").classList.remove("open"); $("fileInput").click(); };
+$("fileInput").onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      data = normalize(JSON.parse(reader.result));
+      currentCat = 0;
+      markDirty();
+      renderAll();
+      toast("已导入，记得点保存并发布", "ok");
+    } catch (err) {
+      toast("导入失败：" + err.message, "err");
+    }
+  };
+  reader.readAsText(f);
+  e.target.value = "";
+};
+$("pvRefresh").onclick = refreshPreview;
+$("previewFab").onclick = () => $("previewPanel").classList.add("open");
+$("pvClose").onclick = () => $("previewPanel").classList.remove("open");
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s"){ e.preventDefault(); save(); }
+});
+window.addEventListener("beforeunload", e => {
+  if (dirty){ e.preventDefault(); e.returnValue = ""; }
+});
+
+load().catch(e => toast("初始化失败：" + e.message, "err"));
+</script>
+</body>
+</html>

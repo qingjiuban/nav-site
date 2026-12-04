@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1,viewport-fit=cover"
+>
+
+<title>我的导航</title>
+
+
+<style>
+
+/* =====================================================
+   基础
+===================================================== */
+
+*{
+  box-sizing:border-box;
+}
+
+:root{
+  --text:#172033;
+  --muted:#718096;
+  --line:#e3e8f0;
+  --accent:#5b5cf0;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+}
+
+body{
+
+  background:
+    linear-gradient(
+      135deg,
+      #f5f7ff,
+      #eef3f8
+    );
+
+  color:var(--text);
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+
+
+/* =====================================================
+   主容器
+===================================================== */
+
+.app{
+
+  width:min(100%,520px);
+
+  min-height:100vh;
+
+  margin:auto;
+
+  padding:
+    22px
+    16px
+    30px;
+}
+
+
+/* =====================================================
+   顶部 Hero
+===================================================== */
+
+.hero{
+
+  padding:
+    30px
+    22px
+    26px;
+
+  border-radius:25px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #171d35,
+      #343a73
+    );
+
+  color:#fff;
+
+  box-shadow:
+    0 16px 40px
+    rgba(30,45,70,.16);
+}
+
+
+.hero h1{
+
+  margin:0;
+
+  font-size:29px;
+
+  letter-spacing:-.7px;
+}
+
+
+.hero p{
+
+  margin:
+    8px
+    0
+    0;
+
+  color:#cbd2eb;
+
+  font-size:13px;
+}
+
+
+/* =====================================================
+   内容区域
+===================================================== */
+
+.content{
+
+  padding-top:16px;
+}
+
+
+.cards{
+
+  display:grid;
+
+  gap:12px;
+}
+
+
+/* =====================================================
+   所有卡片基础
+===================================================== */
+
+.card{
+
+  width:100%;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:18px;
+
+  background:
+    rgba(255,255,255,.94);
+
+  box-shadow:
+    0 5px 18px
+    rgba(40,55,80,.05);
+}
+
+
+/* =====================================================
+   首页一级分类
+===================================================== */
+
+.category{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  padding:19px;
+
+  color:var(--text);
+
+  cursor:pointer;
+
+  text-align:left;
+
+  transition:.18s;
+}
+
+
+.category:hover{
+
+  border-color:#c8ccff;
+
+  transform:translateY(-2px);
+}
+
+
+.category:active{
+
+  transform:scale(.985);
+}
+
+
+.category-info{
+
+  flex:1;
+
+  min-width:0;
+}
+
+
+.category b{
+
+  display:block;
+
+  font-size:17px;
+}
+
+
+.category small{
+
+  display:block;
+
+  margin-top:6px;
+
+  color:var(--muted);
+
+  font-size:12px;
+}
+
+
+.category-arrow{
+
+  width:32px;
+
+  height:32px;
+
+  flex-shrink:0;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  border-radius:9px;
+
+  background:#f1f3ff;
+
+  color:var(--accent);
+
+  font-size:16px;
+
+  font-weight:bold;
+}
+
+
+/* =====================================================
+   返回首页
+===================================================== */
+
+.back{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  border:0;
+
+  background:transparent;
+
+  color:var(--accent);
+
+  font-size:14px;
+
+  padding:
+    5px
+    2px
+    12px;
+
+  cursor:pointer;
+}
+
+
+/* =====================================================
+   二级页面入口卡片
+===================================================== */
+
+.action-card{
+
+  display:flex;
+
+  align-items:stretch;
+
+  min-height:90px;
+
+  padding:0;
+
+  overflow:hidden;
+
+  border-radius:18px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  border:
+    1px solid
+    var(--line);
+
+  box-shadow:
+    0 8px 22px
+    rgba(255,122,89,.13);
+}
+
+
+/* 普通栏目（团购 / 流量卞）左侧文字 */
+.action-info{
+
+  flex:0 0 auto;
+
+  padding:18px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+}
+
+
+.action-info b{
+
+  display:block;
+
+  font-size:17px;
+
+  font-weight:800;
+}
+
+
+.action-info small{
+
+  display:block;
+
+  margin-top:5px;
+
+  color:var(--muted);
+
+  font-size:12px;
+}
+
+
+/* =====================================================
+   右侧按钮区域
+===================================================== */
+
+/* 文字区与按钮区之间的竖线（贯穿上下） */
+
+.card-divider{
+
+  width:1px;
+
+  flex-shrink:0;
+
+  background:var(--line);
+}
+
+
+/* 右侧热区容器：从文字结束处开始，横向占满卡片所有剩余空间 */
+
+.action-buttons{
+
+  flex:1;
+
+  display:flex;
+
+  align-items:stretch;
+}
+
+
+/* =====================================================
+   右侧小方框
+===================================================== */
+
+/* 超大点击热区：整块区域都是可点击区，2 个入口则 1:1 对半平分 */
+
+.action-zone{
+
+  flex:1;
+
+  display:flex;
+
+  align-items:stretch;
+
+  padding:7px;
+
+  text-decoration:none;
+
+  cursor:pointer;
+}
+
+
+/* 两个热区之间的一道细分隔线 */
+
+.action-zone + .action-zone{
+
+  border-left:
+    1px solid
+    var(--line);
+}
+
+
+.action-zone:active{
+
+  transform:
+    scale(.985);
+}
+
+
+/* =====================================================
+   普通栏目（团购优惠 / 流量卞等）整卡跳转样式
+   整张卡片即一个入口，保持原版简洁卡片，不做分块
+===================================================== */
+
+.link-card{
+
+  display:flex;
+
+  align-items:center;
+
+  color:var(--text);
+
+  text-decoration:none;
+
+  cursor:pointer;
+
+  transition:.18s;
+}
+
+
+.link-card:hover{
+
+  border-color:#c8ccff;
+
+  transform:translateY(-2px);
+}
+
+
+.link-card:active{
+
+  transform:scale(.985);
+}
+
+
+/* 彩色圆角长方形：填满整个热区，仅做视觉呈现，点击穿透给外层热区 */
+
+.action-btn{
+
+  flex:1;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:5px;
+
+  border:0;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff8a00,
+      #ff5e3a
+    );
+
+  color:#fff;
+
+  font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+
+  font-size:15px;
+
+  font-weight:700;
+
+  letter-spacing:.5px;
+
+  white-space:nowrap;
+
+  box-shadow:
+    0 4px 12px
+    rgba(255,94,58,.32);
+
+  pointer-events:none;
+
+  transition:
+    filter .15s,
+    box-shadow .15s;
+}
+
+
+/* 按钮内跳转图标 */
+.action-emoji{
+
+  font-size:15px;
+
+  font-weight:700;
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* =====================================================
+   外卖优惠：平台卡片（每个平台一张，按钮横排）
+   1 个按钮占满 / 2 个按钮 1:1 平分 / 3 个按钮 上2下1
+===================================================== */
+
+.platform-card{
+
+  display:flex;
+
+  flex-direction:column;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:18px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  box-shadow:
+    0 8px 22px
+    rgba(255,122,89,.13);
+
+  overflow:hidden;
+}
+
+
+.platform-head{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  padding:
+    16px
+    18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,138,0,.05),
+      rgba(255,94,58,.03)
+    );
+}
+
+
+.platform-icon{
+
+  width:42px;
+
+  height:42px;
+
+  flex-shrink:0;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  border-radius:12px;
+
+  font-size:22px;
+
+  line-height:1;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff1e6,
+      #ffe1d4
+    );
+
+  box-shadow:
+    0 3px 8px
+    rgba(255,122,89,.18);
+}
+
+
+.platform-headtext{
+
+  display:flex;
+
+  flex-direction:column;
+
+  min-width:0;
+}
+
+
+.platform-title{
+
+  font-size:17px;
+
+  font-weight:800;
+}
+
+
+.platform-desc{
+
+  margin-top:2px;
+
+  font-size:12px;
+
+  color:var(--muted);
+}
+
+
+/* 按钮网格：默认两列。间距比之前美团的宽距更宽 */
+.platform-actions{
+
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:14px;
+
+  padding:
+    16px
+    18px
+    18px;
+}
+
+
+/* 仅 1 个按钮时占满整行 */
+.platform-actions[data-count="1"]{
+
+  grid-template-columns:
+    1fr;
+}
+
+
+/* 恰好 3 个按钮：第 3 个跨两列 → 上2下1 */
+.platform-actions[data-count="3"]
+  > a:nth-child(3){
+
+  grid-column:
+    span 2;
+}
+
+
+.p-btn{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:5px;
+
+  min-height:52px;
+
+  border:0;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff8a00,
+      #ff5e3a
+    );
+
+  color:#fff;
+
+  font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+
+  font-size:15px;
+
+  font-weight:700;
+
+  letter-spacing:.5px;
+
+  text-decoration:none;
+
+  white-space:nowrap;
+
+  box-shadow:
+    0 4px 12px
+    rgba(255,94,58,.32);
+
+  transition:
+    filter .15s,
+    box-shadow .15s,
+    transform .12s;
+}
+
+
+.p-btn:active{
+
+  transform:
+    scale(.985);
+}
+
+
+.p-emoji{
+
+  font-size:15px;
+
+  font-weight:700;
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* 鼠标悬停整块热区时，圆角块微微提亮 */
+.action-zone:hover
+  .action-btn{
+
+  filter:
+    brightness(1.06);
+
+  box-shadow:
+    0 5px 14px
+    rgba(99,102,241,.42);
+}
+
+
+/* 团购优惠：图片式跳转框（整卡可点） */
+.img-jump{
+
+  display:block;
+
+  text-decoration:none;
+
+  color:#fff;
+
+  border:0;
+
+  border-radius:18px;
+
+  overflow:hidden;
+
+  position:relative;
+
+  min-height:122px;
+
+  box-shadow:
+    0 8px 22px
+    rgba(255,94,58,.22);
+
+  transition:.18s;
+}
+
+
+.img-jump:active{
+
+  transform:scale(.985);
+}
+
+
+.img-jump.entry{
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff8a00,
+      #ff5e3a
+    );
+}
+
+
+.img-jump.intro{
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff4e8a,
+      #ff2d6f
+    );
+}
+
+
+.img-inner{
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  padding:
+    20px
+    22px;
+
+  min-height:122px;
+}
+
+
+.img-icon{
+
+  font-size:30px;
+
+  line-height:1;
+
+  margin-bottom:8px;
+}
+
+
+.img-title{
+
+  font-size:20px;
+
+  font-weight:800;
+}
+
+
+.img-desc{
+
+  margin-top:5px;
+
+  font-size:12px;
+
+  opacity:.92;
+}
+
+
+.img-arrow{
+
+  position:absolute;
+
+  right:18px;
+
+  top:50%;
+
+  transform:
+    translateY(-50%);
+
+  font-size:24px;
+
+  opacity:.85;
+}
+
+
+/* =====================================================
+   暂无入口
+===================================================== */
+
+.empty{
+
+  text-align:center;
+
+  padding:45px 20px;
+
+  color:var(--muted);
+
+  font-size:13px;
+}
+
+
+/* =====================================================
+   底部
+===================================================== */
+
+.footer{
+
+  text-align:center;
+
+  color:#9aa4b2;
+
+  font-size:11px;
+
+  padding:
+    22px
+    0
+    0;
+}
+
+
+/* =====================================================
+   手机小屏优化
+===================================================== */
+
+@media(max-width:380px){
+
+  .app{
+
+    padding-left:12px;
+
+    padding-right:12px;
+  }
+
+
+  .action-card{
+
+    padding:
+      16px
+      14px;
+  }
+
+
+  .action-buttons{
+
+    gap:5px;
+
+    margin-left:8px;
+  }
+
+
+  .action-btn{
+
+    width:32px;
+
+    height:32px;
+  }
+
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  *{
+    transition:none!important;
+  }
+
+}
+
+
+/* =====================================================
+   外卖霸王餐：带标题边框 + 三按钮 1:1:1 平分
+   按钮内 入口N 与说明上下堆叠（B户版本）
+===================================================== */
+
+.bwc-card{
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:18px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  box-shadow:
+    0 8px 22px
+    rgba(255,122,89,.13);
+
+  overflow:hidden;
+}
+
+
+.bwc-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  padding:
+    16px
+    18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,138,0,.05),
+      rgba(255,94,58,.03)
+    );
+}
+
+
+.bwc-head-icon{
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:12px;
+  font-size:22px;
+  line-height:1;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff1e6,
+      #ffe1d4
+    );
+
+  box-shadow:
+    0 3px 8px
+    rgba(255,122,89,.18);
+}
+
+
+.bwc-headtext{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+
+.bwc-title{
+  font-size:17px;
+  font-weight:800;
+}
+
+
+.bwc-sub{
+  margin-top:2px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+
+/* 三按钮 1:1:1 平分 */
+.bwc-actions{
+  display:grid;
+  grid-template-columns:
+    1fr 1fr 1fr;
+
+  gap:12px;
+
+  padding:
+    16px
+    18px
+    18px;
+}
+
+
+.bwc-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+
+  min-height:64px;
+
+  border:0;
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff8a00,
+      #ff5e3a
+    );
+
+  color:#fff;
+
+  font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+
+  text-decoration:none;
+  white-space:nowrap;
+
+  box-shadow:
+    0 4px 12px
+    rgba(255,94,58,.32);
+
+  transition:
+    filter .15s,
+    box-shadow .15s,
+    transform .12s;
+}
+
+
+.bwc-btn:active{
+  transform:
+    scale(.985);
+}
+
+
+/* 入口N 与说明上下堆叠 */
+.bwc-label{
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+
+.bwc-desc{
+  font-size:12px;
+  opacity:.92;
+}
+
+
+/* =====================================================
+   外卖优惠（rbv9i2 备选版视觉）
+   - 按平台差异化配色：美团黄 / 淘宝橙 / 京东红
+   - 平台标签 pill（热门 / 红包）
+   - 霸王餐 HOT 标
+===================================================== */
+
+/* 平台标签 pill */
+.platform-tag{
+  flex-shrink:0;
+
+  padding:
+    3px
+    7px;
+
+  border-radius:999px;
+
+  font-size:10px;
+  font-weight:750;
+}
+
+/* 霸王餐 HOT 标 */
+.hot-tag{
+  padding:
+    3px
+    7px;
+
+  border-radius:999px;
+
+  background:
+    #fff0e8;
+
+  color:
+    #ff5a20;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+.platform-title-row{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+}
+
+.bwc-title-row{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+/* 美团：黄 */
+.platform-card.meituan
+  .platform-icon{
+  background:
+    #fff8d7;
+}
+
+.platform-card.meituan
+  .platform-tag{
+  background:#fff8d7;
+  color:#9b7900;
+}
+
+.platform-card.meituan
+  .p-btn{
+  background:
+    linear-gradient(
+      135deg,
+      #ffd600,
+      #ffb800
+    );
+
+  color:#3b2c00;
+
+  box-shadow:
+    0 4px 11px
+    rgba(255,193,0,.20);
+}
+
+/* 淘宝闪购：橙 */
+.platform-card.taobao
+  .platform-icon{
+  background:
+    #fff0e8;
+}
+
+.platform-card.taobao
+  .platform-tag{
+  background:#fff0e8;
+  color:#f05216;
+}
+
+.platform-card.taobao
+  .p-btn{
+  background:
+    linear-gradient(
+      135deg,
+      #ff761e,
+      #ff4f00
+    );
+
+  color:#fff;
+
+  box-shadow:
+    0 4px 11px
+    rgba(255,98,0,.20);
+}
+
+/* 京 东：红 */
+.platform-card.jd
+  .platform-icon{
+  background:
+    #fff0f0;
+}
+
+.platform-card.jd
+  .platform-tag{
+  background:#fff0f0;
+  color:#d32626;
+}
+
+.platform-card.jd
+  .p-btn{
+  background:
+    linear-gradient(
+      135deg,
+      #ee3030,
+      #d91616
+    );
+
+  color:#fff;
+
+  box-shadow:
+    0 4px 11px
+    rgba(225,37,27,.18);
+}
+
+
+/* 外卖优惠：原版整页通过 iframe 隔离嵌入（rbv9i2），不改动其任何内部样式 */
+.waimai-frame{
+  width:100%;
+  border:0;
+  display:block;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+  <div id="app"></div>
+
+
+  <div class="footer">
+    精选入口 · 简洁导航
+  </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+                    导航数据
+=====================================================
+
+结构：
+
+首页
+│
+├── 外卖优惠
+│      │
+│      ├── 美团优惠       [①] [②]
+│      │
+│      ├── 淘宝闪购       [①] [②]
+│      │
+│      └── 京东红包       [①]
+│
+├── 团购优惠
+│
+└── 流量卞
+
+
+注意：
+
+右侧的小方框就是最终点击按钮。
+
+点击以后：
+
+直接打开对应链接。
+
+全部都是 URL。
+
+没有：
+
+- 复制口令
+- 口令弹窗
+- 第三级页面
+- 额外确认页面
+
+===================================================== */
+
+
+const WAIMAI_ALT_SRC_B64 = "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InpoLUNOIj4KCjxoZWFkPgoKPG1ldGEgY2hhcnNldD0iVVRGLTgiPgoKPG1ldGEKICBuYW1lPSJ2aWV3cG9ydCIKICBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsaW5pdGlhbC1zY2FsZT0xLHZpZXdwb3J0LWZpdD1jb3ZlciIKPgoKPHRpdGxlPuWkluWNluS8mOaDoDwvdGl0bGU+Cgo8c3R5bGU+CgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICDlhajlsYDln7rnoYAKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KCip7CiAgYm94LXNpemluZzpib3JkZXItYm94OwogIC13ZWJraXQtdGFwLWhpZ2hsaWdodC1jb2xvcjp0cmFuc3BhcmVudDsKfQoKOnJvb3R7CiAgLS10ZXh0OiMxNzE5MWY7CiAgLS1tdXRlZDojOGE5MDliOwogIC0tbGluZTojZWNlZWYyOwogIC0tcGFnZTojZjZmN2Y5OwoKICAtLW9yYW5nZTojZmY2YTAwOwogIC0tb3JhbmdlLWRhcms6I2ZmNGQwMDsKCiAgLS1tZWl0dWFuOiNmZmQxMDA7CiAgLS10YW9iYW86I2ZmNjIwMDsKICAtLWpkOiNlMTI1MWI7CgogIC0tcmFkaXVzLW1haW46MjRweDsKICAtLXJhZGl1cy1jYXJkOjE5cHg7CiAgLS1yYWRpdXMtYnRuOjE0cHg7Cn0KCmh0bWwsCmJvZHl7CiAgbWFyZ2luOjA7CiAgcGFkZGluZzowOwogIG1pbi1oZWlnaHQ6MTAwJTsKfQoKYm9keXsKICBiYWNrZ3JvdW5kOgogICAgbGluZWFyLWdyYWRpZW50KAogICAgICAxODBkZWcsCiAgICAgICNmZmY5ZjQgMCUsCiAgICAgIHZhcigtLXBhZ2UpIDMyMHB4LAogICAgICB2YXIoLS1wYWdlKSAxMDAlCiAgICApOwoKICBjb2xvcjp2YXIoLS10ZXh0KTsKCiAgZm9udC1mYW1pbHk6CiAgICBJbnRlciwKICAgIC1hcHBsZS1zeXN0ZW0sCiAgICBCbGlua01hY1N5c3RlbUZvbnQsCiAgICAiU2Vnb2UgVUkiLAogICAgIlBpbmdGYW5nIFNDIiwKICAgICJNaWNyb3NvZnQgWWFIZWkiLAogICAgc2Fucy1zZXJpZjsKfQoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOS4u+WuueWZqAo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKLmFwcHsKICB3aWR0aDptaW4oMTAwJSw1MjBweCk7CiAgbWluLWhlaWdodDoxMDB2aDsKCiAgbWFyZ2luOmF1dG87CgogIHBhZGRpbmc6CiAgICAxOHB4CiAgICAxNnB4CiAgICAzNHB4Owp9CgoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAg6aG26YOoIEhlcm8KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KCi5oZXJvewogIHBvc2l0aW9uOnJlbGF0aXZlOwoKICBvdmVyZmxvdzpoaWRkZW47CgogIHBhZGRpbmc6CiAgICAyNXB4CiAgICAyMnB4CiAgICAyMnB4OwoKICBib3JkZXItcmFkaXVzOnZhcigtLXJhZGl1cy1tYWluKTsKCiAgYmFja2dyb3VuZDoKICAgIGxpbmVhci1ncmFkaWVudCgKICAgICAgMTM1ZGVnLAogICAgICAjZmY3YTE4IDAlLAogICAgICAjZmY1YTM2IDUyJSwKICAgICAgI2Y0NDMzNiAxMDAlCiAgICApOwoKICBjb2xvcjojZmZmOwoKICBib3gtc2hhZG93OgogICAgMCAxMnB4IDMwcHgKICAgIHJnYmEoMjU1LDk0LDU4LC4xOCk7Cn0KCgovKiBIZXJvIOijhemlsOWchiAqLwoKLmhlcm86OmJlZm9yZXsKICBjb250ZW50OiIiOwoKICBwb3NpdGlvbjphYnNvbHV0ZTsKCiAgd2lkdGg6MTUwcHg7CiAgaGVpZ2h0OjE1MHB4OwoKICByaWdodDotNDhweDsKICB0b3A6LTU1cHg7CgogIGJvcmRlci1yYWRpdXM6NTAlOwoKICBiYWNrZ3JvdW5kOgogICAgcmdiYSgyNTUsMjU1LDI1NSwuMTIpOwp9CgoKLmhlcm86OmFmdGVyewogIGNvbnRlbnQ6IiI7CgogIHBvc2l0aW9uOmFic29sdXRlOwoKICB3aWR0aDo4NXB4OwogIGhlaWdodDo4NXB4OwoKICByaWdodDo0NXB4OwogIGJvdHRvbTotNTVweDsKCiAgYm9yZGVyLXJhZGl1czo1MCU7CgogIGJhY2tncm91bmQ6CiAgICByZ2JhKDI1NSwyNTUsMjU1LC4wOCk7Cn0KCgovKiBIZXJvIOWGheWuuSAqLwoKLmhlcm8tY29udGVudHsKICBwb3NpdGlvbjpyZWxhdGl2ZTsKICB6LWluZGV4OjI7Cn0KCgouaGVyby10aXRsZS1yb3d7CiAgZGlzcGxheTpmbGV4OwogIGFsaWduLWl0ZW1zOmNlbnRlcjsKICBnYXA6MTBweDsKfQoKCi5oZXJvLWljb257CiAgd2lkdGg6MzhweDsKICBoZWlnaHQ6MzhweDsKCiAgZGlzcGxheTpmbGV4OwogIGFsaWduLWl0ZW1zOmNlbnRlcjsKICBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOwoKICBib3JkZXItcmFkaXVzOjEycHg7CgogIGJhY2tncm91bmQ6CiAgICByZ2JhKDI1NSwyNTUsMjU1LC4xOCk7CgogIGZvbnQtc2l6ZToyMHB4OwoKICBiYWNrZHJvcC1maWx0ZXI6CiAgICBibHVyKDhweCk7Cn0KCgouaGVybyBoMXsKICBtYXJnaW46MDsKCiAgZm9udC1zaXplOjI4cHg7CiAgbGluZS1oZWlnaHQ6MS4yOwoKICBmb250LXdlaWdodDo4NTA7CgogIGxldHRlci1zcGFjaW5nOi0uOHB4Owp9CgoKLmhlcm8gcHsKICBtYXJnaW46CiAgICA5cHgKICAgIDAKICAgIDA7CgogIGNvbG9yOgogICAgcmdiYSgyNTUsMjU1LDI1NSwuODgpOwoKICBmb250LXNpemU6MTNweDsKCiAgbGluZS1oZWlnaHQ6MS41Owp9CgoKLyog5bmz5Y+w5o+Q56S6ICovCgouaGVyby1wbGF0Zm9ybXN7CiAgZGlzcGxheTpmbGV4OwogIGZsZXgtd3JhcDp3cmFwOwoKICBnYXA6N3B4OwoKICBtYXJnaW4tdG9wOjE2cHg7Cn0KCgouaGVyby1wbGF0Zm9ybXsKICBkaXNwbGF5OmZsZXg7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwoKICBwYWRkaW5nOgogICAgNnB4CiAgICAxMHB4OwoKICBib3JkZXItcmFkaXVzOjk5OXB4OwoKICBiYWNrZ3JvdW5kOgogICAgcmdiYSgyNTUsMjU1LDI1NSwuMTQpOwoKICBib3JkZXI6CiAgICAxcHggc29saWQKICAgIHJnYmEoMjU1LDI1NSwyNTUsLjE1KTsKCiAgY29sb3I6I2ZmZjsKCiAgZm9udC1zaXplOjExcHg7CgogIGJhY2tkcm9wLWZpbHRlcjoKICAgIGJsdXIoOHB4KTsKfQoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOWGheWuueWMuuWfnwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKLmNvbnRlbnR7CiAgcGFkZGluZy10b3A6MThweDsKfQoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOS7iuaXpeaOqOiNkOagh+mimAo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKLnNlY3Rpb24tdGl0bGV7CiAgZGlzcGxheTpmbGV4OwogIGFsaWduLWl0ZW1zOmNlbnRlcjsKICBqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjsKCiAgbWFyZ2luOgogICAgMAogICAgNHB4CiAgICAxMHB4Owp9CgoKLnNlY3Rpb24tdGl0bGUtbGVmdHsKICBkaXNwbGF5OmZsZXg7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIGdhcDo3cHg7Cn0KCgouc2VjdGlvbi10aXRsZS1pY29uewogIGZvbnQtc2l6ZToxNnB4Owp9CgoKLnNlY3Rpb24tdGl0bGUtdGV4dHsKICBmb250LXNpemU6MTVweDsKICBmb250LXdlaWdodDo4MDA7Cn0KCgouc2VjdGlvbi10aXRsZS1yaWdodHsKICBmb250LXNpemU6MTFweDsKICBjb2xvcjojYTBhNWFkOwp9CgoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAg5aSW5Y2W6Zy4546L6aSQ5Li75Y2hCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgouYndjLWNhcmR7CiAgcG9zaXRpb246cmVsYXRpdmU7CgogIG92ZXJmbG93OmhpZGRlbjsKCiAgYm9yZGVyOgogICAgMXB4IHNvbGlkCiAgICByZ2JhKDI1NSwxMDYsMCwuMTMpOwoKICBib3JkZXItcmFkaXVzOgogICAgdmFyKC0tcmFkaXVzLWNhcmQpOwoKICBiYWNrZ3JvdW5kOiNmZmY7CgogIGJveC1zaGFkb3c6CiAgICAwIDlweCAyNnB4CiAgICByZ2JhKDI1NSw5NCw1OCwuMTApOwp9CgoKLyog6aG26YOo6KOF6aWwICovCgouYndjLWNhcmQ6OmFmdGVyewogIGNvbnRlbnQ6IiI7CgogIHBvc2l0aW9uOmFic29sdXRlOwoKICB3aWR0aDoxMTBweDsKICBoZWlnaHQ6MTEwcHg7CgogIHJpZ2h0Oi00NXB4OwogIHRvcDotNTBweDsKCiAgYm9yZGVyLXJhZGl1czo1MCU7CgogIGJhY2tncm91bmQ6CiAgICByZ2JhKDI1NSwxMDYsMCwuMDU1KTsKCiAgcG9pbnRlci1ldmVudHM6bm9uZTsKfQoKCi5id2MtaGVhZHsKICBwb3NpdGlvbjpyZWxhdGl2ZTsKICB6LWluZGV4OjI7CgogIGRpc3BsYXk6ZmxleDsKICBhbGlnbi1pdGVtczpjZW50ZXI7CgogIGdhcDoxMnB4OwoKICBwYWRkaW5nOgogICAgMTZweAogICAgMTdweAogICAgMTNweDsKfQoKCi5id2MtaGVhZC1pY29uewogIHdpZHRoOjQzcHg7CiAgaGVpZ2h0OjQzcHg7CgogIGZsZXgtc2hyaW5rOjA7CgogIGRpc3BsYXk6ZmxleDsKICBhbGlnbi1pdGVtczpjZW50ZXI7CiAganVzdGlmeS1jb250ZW50OmNlbnRlcjsKCiAgYm9yZGVyLXJhZGl1czoxM3B4OwoKICBiYWNrZ3JvdW5kOgogICAgbGluZWFyLWdyYWRpZW50KAogICAgICAxMzVkZWcsCiAgICAgICNmZmYyZTUsCiAgICAgICNmZmUyZDEKICAgICk7CgogIGZvbnQtc2l6ZToyMnB4OwoKICBib3gtc2hhZG93OgogICAgMCA0cHggMTBweAogICAgcmdiYSgyNTUsMTA2LDAsLjEwKTsKfQoKCi5id2MtaGVhZHRleHR7CiAgbWluLXdpZHRoOjA7CgogIGRpc3BsYXk6ZmxleDsKICBmbGV4LWRpcmVjdGlvbjpjb2x1bW47Cn0KCgouYndjLXRpdGxlLXJvd3sKICBkaXNwbGF5OmZsZXg7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIGdhcDo3cHg7Cn0KCgouYndjLXRpdGxlewogIGZvbnQtc2l6ZToxN3B4OwogIGZvbnQtd2VpZ2h0Ojg1MDsKfQoKCi5ob3QtdGFnewogIHBhZGRpbmc6CiAgICAzcHgKICAgIDdweDsKCiAgYm9yZGVyLXJhZGl1czo5OTlweDsKCiAgYmFja2dyb3VuZDoKICAgICNmZmYwZTg7CgogIGNvbG9yOgogICAgI2ZmNWEyMDsKCiAgZm9udC1zaXplOjEwcHg7CiAgZm9udC13ZWlnaHQ6ODAwOwp9CgoKLmJ3Yy1zdWJ7CiAgbWFyZ2luLXRvcDozcHg7CgogIGNvbG9yOnZhcigtLW11dGVkKTsKCiAgZm9udC1zaXplOjEycHg7Cn0KCgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICDpnLjnjovppJDmjInpkq4KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KCi5id2MtYWN0aW9uc3sKICBwb3NpdGlvbjpyZWxhdGl2ZTsKICB6LWluZGV4OjI7CgogIGRpc3BsYXk6Z3JpZDsKCiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOgogICAgcmVwZWF0KDMsMWZyKTsKCiAgZ2FwOjEwcHg7CgogIHBhZGRpbmc6CiAgICA5cHgKICAgIDE3cHgKICAgIDE3cHg7Cn0KCgouYndjLWJ0bnsKICBtaW4td2lkdGg6MDsKCiAgbWluLWhlaWdodDo2NnB4OwoKICBkaXNwbGF5OmZsZXg7CiAgZmxleC1kaXJlY3Rpb246Y29sdW1uOwoKICBhbGlnbi1pdGVtczpjZW50ZXI7CiAganVzdGlmeS1jb250ZW50OmNlbnRlcjsKCiAgZ2FwOjNweDsKCiAgYm9yZGVyOgogICAgMXB4IHNvbGlkCiAgICByZ2JhKDI1NSwyNTUsMjU1LC4xOCk7CgogIGJvcmRlci1yYWRpdXM6CiAgICB2YXIoLS1yYWRpdXMtYnRuKTsKCiAgYmFja2dyb3VuZDoKICAgIGxpbmVhci1ncmFkaWVudCgKICAgICAgMTM1ZGVnLAogICAgICAjZmY3OTE5LAogICAgICAjZmY0ZjJmCiAgICApOwoKICBjb2xvcjojZmZmOwoKICB0ZXh0LWRlY29yYXRpb246bm9uZTsKCiAgYm94LXNoYWRvdzoKICAgIDAgNXB4IDEzcHgKICAgIHJnYmEoMjU1LDg4LDQ1LC4yMCk7CgogIHRyYW5zaXRpb246CiAgICB0cmFuc2Zvcm0gLjEycyBlYXNlLAogICAgZmlsdGVyIC4xMnMgZWFzZSwKICAgIGJveC1zaGFkb3cgLjEycyBlYXNlOwp9CgoKLmJ3Yy1idG46aG92ZXJ7CiAgZmlsdGVyOmJyaWdodG5lc3MoMS4wMyk7Cn0KCgouYndjLWJ0bjphY3RpdmV7CiAgdHJhbnNmb3JtOgogICAgc2NhbGUoLjk2NSk7CgogIGJveC1zaGFkb3c6CiAgICAwIDJweCA3cHgKICAgIHJnYmEoMjU1LDg4LDQ1LC4xNSk7Cn0KCgouYndjLWxhYmVsewogIGZvbnQtc2l6ZToxNHB4OwoKICBmb250LXdlaWdodDo4MDA7CgogIGxldHRlci1zcGFjaW5nOi4ycHg7Cn0KCgouYndjLWRlc2N7CiAgbWF4LXdpZHRoOjEwMCU7CgogIG92ZXJmbG93OmhpZGRlbjsKCiAgdGV4dC1vdmVyZmxvdzplbGxpcHNpczsKCiAgd2hpdGUtc3BhY2U6bm93cmFwOwoKICBwYWRkaW5nOgogICAgMAogICAgNHB4OwoKICBmb250LXNpemU6MTFweDsKCiAgb3BhY2l0eTouOTsKfQoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOW5s+WPsOWMuuWfnwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKLnBsYXRmb3JtLXNlY3Rpb257CiAgbWFyZ2luLXRvcDoyMXB4Owp9CgoKLnBsYXRmb3JtLXNlY3Rpb24tdGl0bGV7CiAgZGlzcGxheTpmbGV4OwogIGFsaWduLWl0ZW1zOmNlbnRlcjsKCiAgZ2FwOjhweDsKCiAgbWFyZ2luOgogICAgMAogICAgNHB4CiAgICAxMHB4Owp9CgoKLnBsYXRmb3JtLXNlY3Rpb24tdGl0bGU6OmJlZm9yZXsKICBjb250ZW50OiIiOwoKICB3aWR0aDozcHg7CiAgaGVpZ2h0OjE2cHg7CgogIGJvcmRlci1yYWRpdXM6OTlweDsKCiAgYmFja2dyb3VuZDoKICAgIHZhcigtLW9yYW5nZSk7Cn0KCgoucGxhdGZvcm0tc2VjdGlvbi10aXRsZSBzcGFuewogIGZvbnQtc2l6ZToxNXB4OwogIGZvbnQtd2VpZ2h0OjgwMDsKfQoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOW5s+WPsOWNoeeJhwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKLmNhcmRzewogIGRpc3BsYXk6Z3JpZDsKCiAgZ2FwOjExcHg7Cn0KCgoucGxhdGZvcm0tY2FyZHsKICBvdmVyZmxvdzpoaWRkZW47CgogIGJvcmRlcjoKICAgIDFweCBzb2xpZAogICAgdmFyKC0tbGluZSk7CgogIGJvcmRlci1yYWRpdXM6CiAgICB2YXIoLS1yYWRpdXMtY2FyZCk7CgogIGJhY2tncm91bmQ6CiAgICByZ2JhKDI1NSwyNTUsMjU1LC45OCk7CgogIGJveC1zaGFkb3c6CiAgICAwIDRweCAxN3B4CiAgICByZ2JhKDIwLDMwLDUwLC4wNDUpOwoKICB0cmFuc2l0aW9uOgogICAgdHJhbnNmb3JtIC4xNXMgZWFzZSwKICAgIGJveC1zaGFkb3cgLjE1cyBlYXNlOwp9CgoKLnBsYXRmb3JtLWNhcmQ6aG92ZXJ7CiAgYm94LXNoYWRvdzoKICAgIDAgN3B4IDIxcHgKICAgIHJnYmEoMjAsMzAsNTAsLjA3KTsKfQoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOW5s+WPsOWktOmDqAo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKLnBsYXRmb3JtLWhlYWR7CiAgZGlzcGxheTpmbGV4OwogIGFsaWduLWl0ZW1zOmNlbnRlcjsKCiAgZ2FwOjEycHg7CgogIHBhZGRpbmc6CiAgICAxNHB4CiAgICAxNnB4CiAgICAxMHB4Owp9CgoKLnBsYXRmb3JtLWljb257CiAgd2lkdGg6NDNweDsKICBoZWlnaHQ6NDNweDsKCiAgZmxleC1zaHJpbms6MDsKCiAgZGlzcGxheTpmbGV4OwogIGFsaWduLWl0ZW1zOmNlbnRlcjsKICBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOwoKICBib3JkZXItcmFkaXVzOjEzcHg7CgogIGZvbnQtc2l6ZToyMXB4OwoKICBiYWNrZ3JvdW5kOgogICAgI2Y3ZjhmYTsKfQoKCi5wbGF0Zm9ybS1oZWFkdGV4dHsKICBtaW4td2lkdGg6MDsKCiAgZmxleDoxOwoKICBkaXNwbGF5OmZsZXg7CiAgZmxleC1kaXJlY3Rpb246Y29sdW1uOwp9CgoKLnBsYXRmb3JtLXRpdGxlLXJvd3sKICBkaXNwbGF5OmZsZXg7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwoKICBnYXA6N3B4OwoKICBtaW4td2lkdGg6MDsKfQoKCi5wbGF0Zm9ybS10aXRsZXsKICBvdmVyZmxvdzpoaWRkZW47CgogIHRleHQtb3ZlcmZsb3c6ZWxsaXBzaXM7CgogIHdoaXRlLXNwYWNlOm5vd3JhcDsKCiAgZm9udC1zaXplOjE2cHg7CgogIGZvbnQtd2VpZ2h0Ojg1MDsKfQoKCi5wbGF0Zm9ybS10YWd7CiAgZmxleC1zaHJpbms6MDsKCiAgcGFkZGluZzoKICAgIDNweAogICAgN3B4OwoKICBib3JkZXItcmFkaXVzOjk5OXB4OwoKICBmb250LXNpemU6MTBweDsKCiAgZm9udC13ZWlnaHQ6NzUwOwp9CgoKLnBsYXRmb3JtLWRlc2N7CiAgbWFyZ2luLXRvcDozcHg7CgogIGNvbG9yOnZhcigtLW11dGVkKTsKCiAgZm9udC1zaXplOjExLjVweDsKfQoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOS4jeWQjOW5s+WPsOinhuiniQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKLnBsYXRmb3JtLWNhcmQubWVpdHVhbiAucGxhdGZvcm0taWNvbnsKICBiYWNrZ3JvdW5kOgogICAgI2ZmZjhkNzsKfQoKCi5wbGF0Zm9ybS1jYXJkLm1laXR1YW4gLnBsYXRmb3JtLXRhZ3sKICBiYWNrZ3JvdW5kOiNmZmY4ZDc7CiAgY29sb3I6IzliNzkwMDsKfQoKCi5wbGF0Zm9ybS1jYXJkLm1laXR1YW4gLnAtYnRuewogIGJhY2tncm91bmQ6CiAgICBsaW5lYXItZ3JhZGllbnQoCiAgICAgIDEzNWRlZywKICAgICAgI2ZmZDYwMCwKICAgICAgI2ZmYjgwMAogICAgKTsKCiAgY29sb3I6IzNiMmMwMDsKCiAgYm94LXNoYWRvdzoKICAgIDAgNHB4IDExcHgKICAgIHJnYmEoMjU1LDE5MywwLC4yMCk7Cn0KCgoucGxhdGZvcm0tY2FyZC50YW9iYW8gLnBsYXRmb3JtLWljb257CiAgYmFja2dyb3VuZDoKICAgICNmZmYwZTg7Cn0KCgoucGxhdGZvcm0tY2FyZC50YW9iYW8gLnBsYXRmb3JtLXRhZ3sKICBiYWNrZ3JvdW5kOiNmZmYwZTg7CiAgY29sb3I6I2YwNTIxNjsKfQoKCi5wbGF0Zm9ybS1jYXJkLnRhb2JhbyAucC1idG57CiAgYmFja2dyb3VuZDoKICAgIGxpbmVhci1ncmFkaWVudCgKICAgICAgMTM1ZGVnLAogICAgICAjZmY3NjFlLAogICAgICAjZmY0ZjAwCiAgICApOwoKICBjb2xvcjojZmZmOwoKICBib3gtc2hhZG93OgogICAgMCA0cHggMTFweAogICAgcmdiYSgyNTUsOTgsMCwuMjApOwp9CgoKLnBsYXRmb3JtLWNhcmQuamQgLnBsYXRmb3JtLWljb257CiAgYmFja2dyb3VuZDoKICAgICNmZmYwZjA7Cn0KCgoucGxhdGZvcm0tY2FyZC5qZCAucGxhdGZvcm0tdGFnewogIGJhY2tncm91bmQ6I2ZmZjBmMDsKICBjb2xvcjojZDMyNjI2Owp9CgoKLnBsYXRmb3JtLWNhcmQuamQgLnAtYnRuewogIGJhY2tncm91bmQ6CiAgICBsaW5lYXItZ3JhZGllbnQoCiAgICAgIDEzNWRlZywKICAgICAgI2VlMzAzMCwKICAgICAgI2Q5MTYxNgogICAgKTsKCiAgY29sb3I6I2ZmZjsKCiAgYm94LXNoYWRvdzoKICAgIDAgNHB4IDExcHgKICAgIHJnYmEoMjI1LDM3LDI3LC4xOCk7Cn0KCgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICDlubPlj7DmjInpkq4KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KCi5wbGF0Zm9ybS1hY3Rpb25zewogIGRpc3BsYXk6Z3JpZDsKCiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOgogICAgcmVwZWF0KDIsMWZyKTsKCiAgZ2FwOjEwcHg7CgogIHBhZGRpbmc6CiAgICA4cHgKICAgIDE2cHgKICAgIDE2cHg7Cn0KCgovKiDkuIDkuKrmjInpkq4gKi8KCi5wbGF0Zm9ybS1hY3Rpb25zW2RhdGEtY291bnQ9IjEiXXsKICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6CiAgICAxZnI7Cn0KCgovKiDkuInkuKrmjInpkq7vvJrkuIoy5LiLMSAqLwoKLnBsYXRmb3JtLWFjdGlvbnNbZGF0YS1jb3VudD0iMyJdCj4gYTpudGgtY2hpbGQoMyl7CiAgZ3JpZC1jb2x1bW46CiAgICBzcGFuIDI7Cn0KCgoucC1idG57CiAgbWluLWhlaWdodDo0OHB4OwoKICBkaXNwbGF5OmZsZXg7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIGp1c3RpZnktY29udGVudDpjZW50ZXI7CgogIGdhcDo1cHg7CgogIGJvcmRlcjowOwoKICBib3JkZXItcmFkaXVzOgogICAgdmFyKC0tcmFkaXVzLWJ0bik7CgogIGZvbnQtc2l6ZToxNHB4OwoKICBmb250LXdlaWdodDo4MDA7CgogIGxldHRlci1zcGFjaW5nOi4xcHg7CgogIHRleHQtZGVjb3JhdGlvbjpub25lOwoKICB3aGl0ZS1zcGFjZTpub3dyYXA7CgogIHRyYW5zaXRpb246CiAgICB0cmFuc2Zvcm0gLjEycyBlYXNlLAogICAgZmlsdGVyIC4xMnMgZWFzZSwKICAgIGJveC1zaGFkb3cgLjEycyBlYXNlOwp9CgoKLnAtYnRuOmhvdmVyewogIGZpbHRlcjpicmlnaHRuZXNzKDEuMDI1KTsKfQoKCi5wLWJ0bjphY3RpdmV7CiAgdHJhbnNmb3JtOgogICAgc2NhbGUoLjk2NSk7Cn0KCgoucC1lbW9qaXsKICBmb250LXNpemU6MTRweDsKCiAgZm9udC13ZWlnaHQ6ODAwOwp9CgoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAg5L2/55So6K+05piOCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgouaGVscC1jYXJkewogIG1hcmdpbi10b3A6MTdweDsKCiAgcGFkZGluZzoKICAgIDE1cHgKICAgIDE2cHg7CgogIGJvcmRlcjoKICAgIDFweCBzb2xpZAogICAgdmFyKC0tbGluZSk7CgogIGJvcmRlci1yYWRpdXM6CiAgICAxNnB4OwoKICBiYWNrZ3JvdW5kOgogICAgcmdiYSgyNTUsMjU1LDI1NSwuNzUpOwp9CgoKLmhlbHAtdGl0bGV7CiAgZGlzcGxheTpmbGV4OwogIGFsaWduLWl0ZW1zOmNlbnRlcjsKCiAgZ2FwOjdweDsKCiAgZm9udC1zaXplOjEzcHg7CgogIGZvbnQtd2VpZ2h0OjgwMDsKfQoKCi5oZWxwLXRleHR7CiAgbWFyZ2luLXRvcDo3cHg7CgogIGNvbG9yOiM4YTkwOTk7CgogIGZvbnQtc2l6ZToxMXB4OwoKICBsaW5lLWhlaWdodDoxLjc1Owp9CgoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAgRm9vdGVyCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgouZm9vdGVyewogIHBhZGRpbmc6CiAgICAyMHB4CiAgICAwCiAgICAzcHg7CgogIHRleHQtYWxpZ246Y2VudGVyOwoKICBjb2xvcjojYTNhOGIwOwoKICBmb250LXNpemU6MTBweDsKCiAgbGluZS1oZWlnaHQ6MS44Owp9CgoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAg5bCP5bGP6YCC6YWNCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgpAbWVkaWEobWF4LXdpZHRoOjM2MHB4KXsKCiAgLmFwcHsKICAgIHBhZGRpbmctbGVmdDoxMnB4OwogICAgcGFkZGluZy1yaWdodDoxMnB4OwogIH0KCiAgLmhlcm97CiAgICBwYWRkaW5nOgogICAgICAyMnB4CiAgICAgIDE4cHgKICAgICAgMTlweDsKICB9CgogIC5oZXJvIGgxewogICAgZm9udC1zaXplOjI1cHg7CiAgfQoKICAucGxhdGZvcm0taGVhZHsKICAgIHBhZGRpbmctbGVmdDoxNHB4OwogICAgcGFkZGluZy1yaWdodDoxNHB4OwogIH0KCiAgLnBsYXRmb3JtLWFjdGlvbnN7CiAgICBwYWRkaW5nLWxlZnQ6MTRweDsKICAgIHBhZGRpbmctcmlnaHQ6MTRweDsKICB9CgogIC5id2MtaGVhZHsKICAgIHBhZGRpbmctbGVmdDoxNHB4OwogICAgcGFkZGluZy1yaWdodDoxNHB4OwogIH0KCiAgLmJ3Yy1hY3Rpb25zewogICAgcGFkZGluZy1sZWZ0OjE0cHg7CiAgICBwYWRkaW5nLXJpZ2h0OjE0cHg7CiAgfQoKfQoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOWHj+WwkeWKqOeUu+WBj+WlvQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKQG1lZGlhKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246cmVkdWNlKXsKCiAgKiwKICAqOjpiZWZvcmUsCiAgKjo6YWZ0ZXJ7CiAgICBzY3JvbGwtYmVoYXZpb3I6YXV0byAhaW1wb3J0YW50OwogICAgdHJhbnNpdGlvbjpub25lICFpbXBvcnRhbnQ7CiAgICBhbmltYXRpb246bm9uZSAhaW1wb3J0YW50OwogIH0KCn0KCjwvc3R5bGU+Cgo8L2hlYWQ+CgoKPGJvZHk+Cgo8ZGl2IGNsYXNzPSJhcHAiPgoKCiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgICAgICDpobbpg6gKICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KCiAgPGhlYWRlciBjbGFzcz0iaGVybyI+CgogICAgPGRpdiBjbGFzcz0iaGVyby1jb250ZW50Ij4KCiAgICAgIDxkaXYgY2xhc3M9Imhlcm8tdGl0bGUtcm93Ij4KCiAgICAgICAgPGRpdiBjbGFzcz0iaGVyby1pY29uIj4KICAgICAgICAgIPCfpaEKICAgICAgICA8L2Rpdj4KCiAgICAgICAgPGgxPgogICAgICAgICAg5aSW5Y2W5LyY5oOgCiAgICAgICAgPC9oMT4KCiAgICAgIDwvZGl2PgoKCiAgICAgIDxwPgogICAgICAgIOavj+WkqemDveacieS8mOaDoO+8jOeCueWHu+WNs+WPr+i/m+WFpQogICAgICA8L3A+CgoKICAgICAgPGRpdiBjbGFzcz0iaGVyby1wbGF0Zm9ybXMiPgoKICAgICAgICA8ZGl2IGNsYXNzPSJoZXJvLXBsYXRmb3JtIj4KICAgICAgICAgIPCfn6Eg576O5ZuiCiAgICAgICAgPC9kaXY+CgogICAgICAgIDxkaXYgY2xhc3M9Imhlcm8tcGxhdGZvcm0iPgogICAgICAgICAg8J+bkiDmt5jlrp3pl6rotK0KICAgICAgICA8L2Rpdj4KCiAgICAgICAgPGRpdiBjbGFzcz0iaGVyby1wbGF0Zm9ybSI+CiAgICAgICAgICDwn5C2IOS6rOS4nAogICAgICAgIDwvZGl2PgoKICAgICAgPC9kaXY+CgogICAgPC9kaXY+CgogIDwvaGVhZGVyPgoKCgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICAgICAg5Li75YaF5a65CiAgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CgogIDxtYWluIGNsYXNzPSJjb250ZW50Ij4KCgogICAgPCEtLSDku4rml6XmjqjojZAgLS0+CgogICAgPGRpdiBjbGFzcz0ic2VjdGlvbi10aXRsZSI+CgogICAgICA8ZGl2IGNsYXNzPSJzZWN0aW9uLXRpdGxlLWxlZnQiPgoKICAgICAgICA8c3BhbiBjbGFzcz0ic2VjdGlvbi10aXRsZS1pY29uIj4KICAgICAgICAgIPCflKUKICAgICAgICA8L3NwYW4+CgogICAgICAgIDxzcGFuIGNsYXNzPSJzZWN0aW9uLXRpdGxlLXRleHQiPgogICAgICAgICAg5LuK5pel5o6o6I2QCiAgICAgICAgPC9zcGFuPgoKICAgICAgPC9kaXY+CgogICAgICA8c3BhbiBjbGFzcz0ic2VjdGlvbi10aXRsZS1yaWdodCI+CiAgICAgICAg5aSa5YWl5Y+j5Y+v6YCJCiAgICAgIDwvc3Bhbj4KCiAgICA8L2Rpdj4KCgogICAgPCEtLSDlpJbljZbpnLjnjovppJAgLS0+CgogICAgPGRpdgogICAgICBjbGFzcz0iYndjLWNhcmQiCiAgICAgIGlkPSJiYXdhbmciCiAgICA+PC9kaXY+CgoKCiAgICA8IS0tIOW5s+WPsOWMuuWfnyAtLT4KCiAgICA8c2VjdGlvbiBjbGFzcz0icGxhdGZvcm0tc2VjdGlvbiI+CgogICAgICA8ZGl2IGNsYXNzPSJwbGF0Zm9ybS1zZWN0aW9uLXRpdGxlIj4KCiAgICAgICAgPHNwYW4+CiAgICAgICAgICDlpJbljZblubPlj7AKICAgICAgICA8L3NwYW4+CgogICAgICA8L2Rpdj4KCgogICAgICA8ZGl2CiAgICAgICAgY2xhc3M9ImNhcmRzIgogICAgICAgIGlkPSJhcHAiCiAgICAgID48L2Rpdj4KCiAgICA8L3NlY3Rpb24+CgoKCiAgICA8IS0tIOS9v+eUqOivtOaYjiAtLT4KCiAgICA8ZGl2IGNsYXNzPSJoZWxwLWNhcmQiPgoKICAgICAgPGRpdiBjbGFzcz0iaGVscC10aXRsZSI+CiAgICAgICAg8J+SoSDkvb/nlKjor7TmmI4KICAgICAgPC9kaXY+CgogICAgICA8ZGl2IGNsYXNzPSJoZWxwLXRleHQiPgogICAgICAgIOeCueWHu+WvueW6lOWFpeWPo+WNs+WPr+i/m+WFpeS8mOaDoOmhtemdouOAgumDqOWIhuWFpeWPo+WPr+iDvemcgOimgeWcqOWvueW6lCBBUFAKICAgICAgICDlhoXmiZPlvIDvvIzkuI3lkIzlnLDljLrmmL7npLrnmoTkvJjmg6DlhoXlrrnlj6/og73mnInmiYDkuI3lkIzvvIzlhbfkvZPmtLvliqjlj4rkvJjmg6AKICAgICAgICDop4TliJnku6XlubPlj7Dlrp7pmYXpobXpnaLkuLrlh4bjgIIKICAgICAgPC9kaXY+CgogICAgPC9kaXY+CgoKCiAgICA8IS0tIEZvb3RlciAtLT4KCiAgICA8Zm9vdGVyIGNsYXNzPSJmb290ZXIiPgoKICAgICAg5aSW5Y2W5LyY5oOgIMK3IOavj+WkqeWPkeeOsOabtOWkmuecgemSseWFpeWPozxicj4KCiAgICAgIOS8mOaDoOS/oeaBr+S7heS+m+WPguiAg++8jOWFt+S9k+S7peW5s+WPsOWunumZhemhtemdouS4uuWHhgoKICAgIDwvZm9vdGVyPgoKCiAgPC9tYWluPgoKPC9kaXY+CgoKCjxzY3JpcHQ+CgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICDlubPlj7DmlbDmja4KICAg5Lul5ZCO5Y+q6ZyA6KaB5L+u5pS56L+Z6YeM5Y2z5Y+vCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgpjb25zdCBQTEFURk9STVMgPSBbCgogIHsKICAgIHRpdGxlOiLnvo7lm6LkvJjmg6AiLAoKICAgIGRlc2M6IuWkluWNluS8mOaDoOWFpeWPoyIsCgogICAgdGFnOiLng63pl6giLAoKICAgIHRoZW1lOiJtZWl0dWFuIiwKCiAgICBhY3Rpb25zOlsKICAgICAgewogICAgICAgIGxhYmVsOiLlhaXlj6MxIiwKICAgICAgICB1cmw6Imh0dHA6Ly9kcHVybC5jbi9XeFhkdWtZeiIKICAgICAgfSwKICAgICAgewogICAgICAgIGxhYmVsOiLlhaXlj6MyIiwKICAgICAgICB1cmw6Imh0dHA6Ly9kcHVybC5jbi9nUXJ3SnQ3eiIKICAgICAgfQogICAgXQogIH0sCgoKICB7CiAgICB0aXRsZToi5reY5a6d6Zeq6LStIiwKCiAgICBkZXNjOiLpl6rotK3kvJjmg6DlhaXlj6MiLAoKICAgIHRhZzoi54Ot6ZeoIiwKCiAgICB0aGVtZToidGFvYmFvIiwKCiAgICBhY3Rpb25zOlsKICAgICAgewogICAgICAgIGxhYmVsOiLlhaXlj6MxIiwKICAgICAgICB1cmw6Imh0dHBzOi8vbWFya2V0Lm0udGFvYmFvLmNvbS9hcHAvc3Rhcmxpbmsvd2FrZXVwLXRyYW5zaXQvcGFnZXMvZG93bmxvYWQ/c3Rhcl9pZD05MjQ5JnNsa19mb3JjZV9zZXRfcmVxdWVzdD10cnVlJnNjZW5lPWM3MTAzNWZlOGMyZDQyYThhYTY4ZDZlMmI4OTVlMjZhIgogICAgICB9LAoKICAgICAgewogICAgICAgIGxhYmVsOiLlhaXlj6MyIiwKICAgICAgICB1cmw6Imh0dHBzOi8vbS5kdWFucXUuY29tLz9fYXJpdmVyX2FwcGlkPTgyNTE1MzcmcGFnZT1wbHVnaW4tcHJpdmF0ZSUzQSUyRiUyRjIwMjEwMDQxMzQ2ODU2NjUlMkZwYWdlcyUyRnRhb2tlLWd1aWRlJTJGaW5kZXglM0Zmcm9tJTNEbWluaWFwcC50YW9iYW8lMjZjaGFubmVsSW5mbyUzRCU3QiUyMnN1YlN1YkNoYW5uZWwlMjIlM0ElMjJtaW5pYXBwLnRhb2Jhby5ldCUyMiU3RCUyNmFsc2NfZXhzcmMlM0RFUzAwMDYyOTk4NTIlMjZzY2VuZSUzRDVlOGI4ZWFkY2EzNjQ2OGM4MTdjNzJlNjliYTg5OGMxIgogICAgICB9CiAgICBdCiAgfSwKCgogIHsKICAgIHRpdGxlOiLkuqzkuJznuqLljIUiLAoKICAgIGRlc2M6IuS6rOS4nOS8mOaDoOWFpeWPoyIsCgogICAgdGFnOiLnuqLljIUiLAoKICAgIHRoZW1lOiJqZCIsCgogICAgYWN0aW9uczpbCiAgICAgIHsKICAgICAgICBsYWJlbDoi5YWl5Y+jMSIsCiAgICAgICAgdXJsOiJodHRwczovL3UuamQuY29tL0ZhTFhob0UiCiAgICAgIH0sCgogICAgICB7CiAgICAgICAgbGFiZWw6IuWFpeWPozIiLAogICAgICAgIHVybDoiaHR0cHM6Ly91LmpkLmNvbS9GMU1ydTBVIgogICAgICB9CiAgICBdCiAgfQoKXTsKCgoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAg5ZOB54mM5Zu+5qCHCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgpmdW5jdGlvbiBpY29uRm9yKHRpdGxlKXsKCiAgaWYoL+e+juWboi8udGVzdCh0aXRsZSkpewogICAgcmV0dXJuICLwn42UIjsKICB9CgogIGlmKC/mt5jlrp3pl6rotK0vLnRlc3QodGl0bGUpKXsKICAgIHJldHVybiAi8J+bkiI7CiAgfQoKICBpZigv5Lqs5LicLy50ZXN0KHRpdGxlKSl7CiAgICByZXR1cm4gIvCfkLYiOwogIH0KCiAgcmV0dXJuICLwn46BIjsKfQoKCgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICBIVE1MIOi9rOS5iQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKZnVuY3Rpb24gZXNjKHZhbHVlKXsKCiAgcmV0dXJuIFN0cmluZygKICAgIHZhbHVlID09IG51bGwKICAgICAgPyAiIgogICAgICA6IHZhbHVlCiAgKQogIC5yZXBsYWNlKC8mL2csIiZhbXA7IikKICAucmVwbGFjZSgvPC9nLCImbHQ7IikKICAucmVwbGFjZSgvPi9nLCImZ3Q7IikKICAucmVwbGFjZSgvIi9nLCImcXVvdDsiKQogIC5yZXBsYWNlKC8nL2csIiYjMDM5OyIpOwoKfQoKCgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICDmuLLmn5PlubPlj7DljaHniYcKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KCmZ1bmN0aW9uIHJlbmRlckNhcmQocGxhdGZvcm0pewoKICBjb25zdCBhY3Rpb25zID0KICAgIHBsYXRmb3JtLmFjdGlvbnMgfHwgW107CgoKICByZXR1cm4gYAoKICAgIDxkaXYgY2xhc3M9InBsYXRmb3JtLWNhcmQgJHtlc2MocGxhdGZvcm0udGhlbWUgfHwgIiIpfSI+CgogICAgICA8ZGl2IGNsYXNzPSJwbGF0Zm9ybS1oZWFkIj4KCiAgICAgICAgPGRpdiBjbGFzcz0icGxhdGZvcm0taWNvbiI+CiAgICAgICAgICAke2ljb25Gb3IocGxhdGZvcm0udGl0bGUpfQogICAgICAgIDwvZGl2PgoKCiAgICAgICAgPGRpdiBjbGFzcz0icGxhdGZvcm0taGVhZHRleHQiPgoKICAgICAgICAgIDxkaXYgY2xhc3M9InBsYXRmb3JtLXRpdGxlLXJvdyI+CgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJwbGF0Zm9ybS10aXRsZSI+CiAgICAgICAgICAgICAgJHtlc2MocGxhdGZvcm0udGl0bGUpfQogICAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICAgICR7CiAgICAgICAgICAgICAgcGxhdGZvcm0udGFnCiAgICAgICAgICAgICAgICA/IGAKICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9InBsYXRmb3JtLXRhZyI+CiAgICAgICAgICAgICAgICAgICAgJHtlc2MocGxhdGZvcm0udGFnKX0KICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgYAogICAgICAgICAgICAgICAgOiAiIgogICAgICAgICAgICB9CgogICAgICAgICAgPC9kaXY+CgoKICAgICAgICAgIDxkaXYgY2xhc3M9InBsYXRmb3JtLWRlc2MiPgogICAgICAgICAgICAke2VzYygKICAgICAgICAgICAgICBwbGF0Zm9ybS5kZXNjIHx8CiAgICAgICAgICAgICAgIueCueWHu+S4i+aWueWFpeWPo+i/m+WFpSIKICAgICAgICAgICAgKX0KICAgICAgICAgIDwvZGl2PgoKICAgICAgICA8L2Rpdj4KCiAgICAgIDwvZGl2PgoKCiAgICAgIDxkaXYKICAgICAgICBjbGFzcz0icGxhdGZvcm0tYWN0aW9ucyIKICAgICAgICBkYXRhLWNvdW50PSIke2FjdGlvbnMubGVuZ3RofSIKICAgICAgPgoKICAgICAgICAkewogICAgICAgICAgYWN0aW9ucy5tYXAoZnVuY3Rpb24oYWN0aW9uKXsKCiAgICAgICAgICAgIHJldHVybiBgCgogICAgICAgICAgICAgIDxhCiAgICAgICAgICAgICAgICBjbGFzcz0icC1idG4iCiAgICAgICAgICAgICAgICBocmVmPSIke2VzYyhhY3Rpb24udXJsIHx8ICIjIil9IgogICAgICAgICAgICAgICAgdGFyZ2V0PSJfYmxhbmsiCiAgICAgICAgICAgICAgICByZWw9Im5vb3BlbmVyIG5vcmVmZXJyZXIiCiAgICAgICAgICAgICAgICBhcmlhLWxhYmVsPSIke2VzYyhwbGF0Zm9ybS50aXRsZSl9ICR7ZXNjKGFjdGlvbi5sYWJlbCl9IgogICAgICAgICAgICAgID4KCiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzcz0icC1lbW9qaSI+CiAgICAgICAgICAgICAgICAgIOKGlwogICAgICAgICAgICAgICAgPC9zcGFuPgoKICAgICAgICAgICAgICAgICR7ZXNjKGFjdGlvbi5sYWJlbCl9CgogICAgICAgICAgICAgIDwvYT4KCiAgICAgICAgICAgIGA7CgogICAgICAgICAgfSkuam9pbigiIikKICAgICAgICB9CgogICAgICA8L2Rpdj4KCiAgICA8L2Rpdj4KCiAgYDsKCn0KCgoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAg5riy5p+T5YWo6YOo5bmz5Y+wCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgpkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiYXBwIikuaW5uZXJIVE1MID0KICBQTEFURk9STVMKICAgIC5tYXAocmVuZGVyQ2FyZCkKICAgIC5qb2luKCIiKTsKCgoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAg5aSW5Y2W6Zy4546L6aSQ5pWw5o2uCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgpjb25zdCBCQVdBTkcgPSBbCgogIHsKICAgIGxhYmVsOiLlhaXlj6MxIiwKICAgIGRlc2M6Iui/lOWIqemrmCIsCiAgICB1cmw6Imh0dHBzOi8vcGFuLnF1YXJrLmNuL3MvYWE3Njc1MDU5NTc5IgogIH0sCgogIHsKICAgIGxhYmVsOiLlhaXlj6MyIiwKICAgIGRlc2M6IuWuoeaguOW/qyIsCiAgICB1cmw6Imh0dHBzOi8vcGFuLnF1YXJrLmNuL3MvZGQ0YmRkZTk5ZjIzIgogIH0sCgogIHsKICAgIGxhYmVsOiLlhaXlj6MzIiwKICAgIGRlc2M6Iue+juWbouS4k+WxniIsCiAgICB1cmw6Imh0dHBzOi8vcGFuLnF1YXJrLmNuL3MvZmZiZDUwMTk3ZTkxIgogIH0KCl07CgoKCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIOa4suafk+WkluWNlumcuOeOi+mkkAo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKZnVuY3Rpb24gcmVuZGVyQmF3YW5nKGxpc3QpewoKICBjb25zdCBhY3Rpb25zID0gbGlzdAogICAgLm1hcChmdW5jdGlvbihhY3Rpb24pewoKICAgICAgcmV0dXJuIGAKCiAgICAgICAgPGEKICAgICAgICAgIGNsYXNzPSJid2MtYnRuIgogICAgICAgICAgaHJlZj0iJHtlc2MoYWN0aW9uLnVybCB8fCAiIyIpfSIKICAgICAgICAgIHRhcmdldD0iX2JsYW5rIgogICAgICAgICAgcmVsPSJub29wZW5lciBub3JlZmVycmVyIgogICAgICAgICAgYXJpYS1sYWJlbD0iJHtlc2MoYWN0aW9uLmxhYmVsKX0gJHtlc2MoYWN0aW9uLmRlc2MpfSIKICAgICAgICA+CgogICAgICAgICAgPHNwYW4gY2xhc3M9ImJ3Yy1sYWJlbCI+CiAgICAgICAgICAgICR7ZXNjKGFjdGlvbi5sYWJlbCl9CiAgICAgICAgICA8L3NwYW4+CgogICAgICAgICAgPHNwYW4gY2xhc3M9ImJ3Yy1kZXNjIj4KICAgICAgICAgICAgJHtlc2MoYWN0aW9uLmRlc2MpfQogICAgICAgICAgPC9zcGFuPgoKICAgICAgICA8L2E+CgogICAgICBgOwoKICAgIH0pCiAgICAuam9pbigiIik7CgoKICByZXR1cm4gYAoKICAgIDxkaXYgY2xhc3M9ImJ3Yy1oZWFkIj4KCiAgICAgIDxkaXYgY2xhc3M9ImJ3Yy1oZWFkLWljb24iPgogICAgICAgIPCfpaEKICAgICAgPC9kaXY+CgoKICAgICAgPGRpdiBjbGFzcz0iYndjLWhlYWR0ZXh0Ij4KCiAgICAgICAgPGRpdiBjbGFzcz0iYndjLXRpdGxlLXJvdyI+CgogICAgICAgICAgPGRpdiBjbGFzcz0iYndjLXRpdGxlIj4KICAgICAgICAgICAg5aSW5Y2W6Zy4546L6aSQCiAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICA8c3BhbiBjbGFzcz0iaG90LXRhZyI+CiAgICAgICAgICAgIEhPVAogICAgICAgICAgPC9zcGFuPgoKICAgICAgICA8L2Rpdj4KCgogICAgICAgIDxkaXYgY2xhc3M9ImJ3Yy1zdWIiPgogICAgICAgICAg6auY6L+U56aP5YipIMK3IOWkmuWFpeWPo+mAieaLqQogICAgICAgIDwvZGl2PgoKICAgICAgPC9kaXY+CgogICAgPC9kaXY+CgoKICAgIDxkaXYgY2xhc3M9ImJ3Yy1hY3Rpb25zIj4KCiAgICAgICR7YWN0aW9uc30KCiAgICA8L2Rpdj4KCiAgYDsKCn0KCgoKZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImJhd2FuZyIpLmlubmVySFRNTCA9CiAgcmVuZGVyQmF3YW5nKEJBV0FORyk7Cgo8L3NjcmlwdD4KCjwvYm9keT4KCjwvaHRtbD4K";
+
+
+const NAV_DATA = {
+
+
+  /* ===================================================
+                         网站首页
+  =================================================== */
+
+  site:{
+
+    title:"我的导航",
+
+    subtitle:
+      "精选优惠 · 流量 · 变现入口"
+
+  },
+
+
+  /* ===================================================
+                         首页分类
+  =================================================== */
+
+  categories:[
+
+
+    /* =================================================
+                       ① 外卖优惠
+    ================================================= */
+
+    {
+
+      id:"takeout",
+
+      title:"外卖优惠",
+
+      desc:
+        "美团、淘宝闪购、京东优惠入口",
+
+
+      links:[
+
+
+        /* =============================================
+                         外卖霸王餐
+        ============================================= */
+
+        {
+
+          bawang:true,
+
+          title:"外卖霸王餐",
+
+          sub:"三个入口，福利任选",
+
+          hot:true,
+
+          actions:[
+
+            {
+
+              label:"入口1",
+
+              desc:"返利高",
+
+              url:
+                "https://pan.quark.cn/s/aa7675059579"
+
+            },
+
+
+            {
+
+              label:"入口2",
+
+              desc:"审核快",
+
+              url:
+                "https://pan.quark.cn/s/dd4bdde99f23"
+
+            },
+
+
+            {
+
+              label:"入口3",
+
+              desc:"美团专属",
+
+              url:
+                "https://pan.quark.cn/s/ffbd50197e91"
+
+            }
+
+          ]
+
+        },
+
+
+        /* =============================================
+                         美团
+        ============================================= */
+
+        {
+
+          title:"美团优惠",
+
+          theme:"meituan",
+
+          tag:"热门",
+
+          desc:
+            "选择对应入口进入",
+
+          actions:[
+
+            {
+
+              label:"入口1",
+
+              url:
+                "http://dpurl.cn/WxXdukYz"
+
+            },
+
+
+            {
+
+              label:"入口2",
+
+              url:
+                "http://dpurl.cn/gQrwJt7z"
+
+            }
+
+          ]
+
+        },
+
+
+        /* =============================================
+                         淘宝闪购
+        ============================================= */
+
+        {
+
+          title:"淘宝闪购",
+
+          theme:"taobao",
+
+          tag:"热门",
+
+          desc:
+            "选择对应入口进入",
+
+          actions:[
+
+            {
+
+              label:"入口1",
+
+              url:
+                "https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?star_id=9249&slk_force_set_request=true&scene=c71035fe8c2d42a8aa68d6e2b895e26a"
+
+            },
+
+
+            {
+
+              label:"入口2",
+
+              url:
+                "https://m.duanqu.com/?_ariver_appid=8251537&page=plugin-private%3A%2F%2F2021004134685665%2Fpages%2Ftaoke-guide%2Findex%3Ffrom%3Dminiapp.taobao%26channelInfo%3D%7B%22subSubChannel%22%3A%22miniapp.taobao.et%22%7D%26alsc_exsrc%3DES0006299852%26scene%3D5e8b8eadca36468c817c72e69ba898c1"
+
+            }
+
+          ]
+
+        },
+
+
+        /* =============================================
+                         京东红包
+        ============================================= */
+
+        {
+
+          title:"京东红包",
+
+          theme:"jd",
+
+          tag:"红包",
+
+          desc:
+            "点击下方入口进入",
+
+          actions:[
+
+            {
+
+              label:"入口1",
+
+              url:
+                "https://u.jd.com/FaLXhoE"
+
+            },
+
+
+            {
+
+              label:"入口2",
+
+              url:
+                "https://u.jd.com/F1Mru0U"
+
+            }
+
+          ]
+
+        }
+
+      ]
+
+    },
+
+
+    /* =================================================
+                       ② 团购优惠
+    ================================================= */
+
+    {
+
+      id:"group",
+
+      title:"团购优惠",
+
+      desc:
+        "团购券流转、寄售等入口",
+
+      links:[
+
+        {
+          title:"项目入口",
+          desc:"点击进入团购优惠项目",
+          url:"https://pan.quark.cn/s/8ba832fab373"
+        },
+
+        {
+          title:"项目介绍",
+          desc:"了解项目玩法与收益",
+          url:"https://pan.quark.cn/s/ae8063cba8eb",
+          extras:[
+            {
+              title:"团购券说明",
+              desc:"查看团购券使用说明",
+              url:"https://docs.qq.com/document/DZWRVbWdZekdrQWtM"
+            }
+          ]
+        }
+
+      ]
+
+    },
+
+
+    /* =================================================
+                       ③ 流量卞
+    ================================================= */
+
+    {
+
+      id:"card",
+
+      title:"流量卞",
+
+      desc:
+        "流量卞、套餐等入口",
+
+      links:[]
+
+    }
+
+  ]
+
+};
+
+
+
+/* =====================================================
+                      DOM
+===================================================== */
+
+const root =
+  document.getElementById("app");
+
+
+/* =====================================================
+           导航视图状态 + 返回栈（支持逐级返回）
+===================================================== */
+
+let view = { level: "home" };
+
+const navStack = [];
+
+
+function navigate(next){
+
+  navStack.push(view);
+
+  view = next;
+
+  render();
+
+  /* 留一条浏览器历史，让系统返回键(手机/微信 ←)能触发 popstate 逐级回退 */
+  try {
+    history.pushState({ nav: true }, "");
+  } catch(e){}
+}
+
+
+/* 统一回退：页面内「← 返回」按钮与系统返回键共用，绝不直接退出网站 */
+function goBackInternal(){
+
+  const prev = navStack.pop();
+
+  view = prev || { level: "home" };
+
+  render();
+}
+
+
+function backAction(){
+
+  goBackInternal();
+}
+
+
+/* 系统返回键 / 浏览器后退：进此函数逐级回退，不会关闭页面 */
+window.addEventListener(
+  "popstate",
+  function(){
+
+    goBackInternal();
+  }
+);
+
+
+function render(){
+
+  if(view.level === "category"){
+
+    renderCategory(view.categoryId);
+
+  } else if(view.level === "project"){
+
+    renderProject(
+      view.categoryId,
+      view.link
+    );
+
+  } else {
+
+    renderHome();
+  }
+}
+
+
+
+/* =====================================================
+                      HTML 转义
+===================================================== */
+
+function esc(value){
+
+  return String(value ?? "")
+    .replace(
+      /[&<>"']/g,
+
+      function(c){
+
+        return {
+
+          "&":"&amp;",
+
+          "<":"&lt;",
+
+          ">":"&gt;",
+
+          '"':"&quot;",
+
+          "'":"&#39;"
+
+        }[c];
+
+      }
+    );
+
+}
+
+
+
+/* =====================================================
+                      首页
+===================================================== */
+
+function renderHome(){
+
+
+  root.innerHTML = `
+
+
+    <div class="hero">
+
+      <h1>
+
+        ${esc(
+          NAV_DATA.site.title
+        )}
+
+      </h1>
+
+
+      <p>
+
+        ${esc(
+          NAV_DATA.site.subtitle
+        )}
+
+      </p>
+
+    </div>
+
+
+
+    <div class="content">
+
+      <div class="cards">
+
+
+        ${
+          NAV_DATA.categories
+            .map(
+
+              function(category){
+
+                return `
+
+
+                  <button
+
+                    class="card category"
+
+                    type="button"
+
+                    data-id="${esc(
+                      category.id
+                    )}"
+
+                  >
+
+
+                    <div
+                      class="category-info"
+                    >
+
+                      <b>
+
+                        ${esc(
+                          category.title
+                        )}
+
+                      </b>
+
+
+                      <small>
+
+                        ${esc(
+                          category.desc
+                        )}
+
+                      </small>
+
+                    </div>
+
+
+
+                    <div
+                      class="category-arrow"
+                    >
+
+                      →
+
+                    </div>
+
+
+                  </button>
+
+
+                `;
+
+              }
+
+            )
+            .join("")
+
+        }
+
+
+      </div>
+
+    </div>
+
+
+  `;
+
+
+
+  /* -----------------------------------------------
+                     一级入口点击
+  ------------------------------------------------ */
+
+  root
+    .querySelectorAll(
+      ".category"
+    )
+    .forEach(
+
+      function(button){
+
+        button.addEventListener(
+
+          "click",
+
+          function(){
+
+            navigate({
+              level: "category",
+              categoryId: button.dataset.id
+            });
+
+          }
+
+        );
+
+      }
+
+    );
+
+}
+
+
+
+/* =====================================================
+                    二级页面
+===================================================== */
+
+/* 外卖条目左侧品牌图标（按标题匹配，未命中用默认食物图标） */
+function iconFor(title){
+
+  const t = title || "";
+
+  if(/美团/.test(t)) return "🍔";
+  if(/淘宝闪购/.test(t)) return "🛒";
+  if(/饿了么/.test(t)) return "🐜";
+  if(/京东/.test(t)) return "🐶";
+
+  return "🍱";
+}
+
+
+function renderCategory(id){
+
+
+  const category =
+    NAV_DATA.categories.find(
+
+      function(item){
+
+        return item.id === id;
+
+      }
+
+    );
+
+
+
+  /* 外卖优惠：直接嵌入 rbv9i2 原版整页（一字不改），用 iframe 隔离，避免样式冲突 */
+  if(id === "takeout"){
+
+    root.innerHTML = `
+
+      <button
+        class="back"
+        type="button"
+        id="backHome"
+      >← 返回首页</button>
+
+      <iframe
+        id="waimaiFrame"
+        class="waimai-frame"
+        title="外卖优惠"
+      ></iframe>
+
+    `;
+
+    const frame =
+      document.getElementById(
+        "waimaiFrame"
+      );
+
+    frame.srcdoc =
+      (function(){
+
+        const bin =
+          atob(
+            WAIMAI_ALT_SRC_B64
+          );
+
+        const bytes =
+          new Uint8Array(
+            bin.length
+          );
+
+        for(
+          let i = 0;
+          i < bin.length;
+          i++
+        ){
+          bytes[i] =
+            bin.charCodeAt(i);
+        }
+
+        return new TextDecoder(
+          "utf-8"
+        ).decode(bytes);
+
+      })();
+
+    frame.addEventListener(
+      "load",
+      function(){
+
+        function fit(){
+
+          try{
+
+            frame.style.height =
+              (
+                frame
+                  .contentDocument
+                  .body
+                  .scrollHeight + 24
+              ) + "px";
+
+          }catch(e){
+
+            frame.style.height =
+              "1600px";
+
+          }
+
+        }
+
+        fit();
+        setTimeout(fit, 300);
+
+      }
+    );
+
+    document
+      .getElementById("backHome")
+      .addEventListener(
+        "click",
+        backAction
+      );
+
+    return;
+
+  }
+
+  if(!category){
+
+    backAction();
+
+    return;
+
+  }
+
+
+
+  root.innerHTML = `
+
+
+    <!-- 返回首页 -->
+
+    <button
+      class="back"
+      type="button"
+      id="backHome"
+    >
+
+      ← 返回首页
+
+    </button>
+
+
+
+    <!-- 当前分类 -->
+
+    <div class="hero">
+
+      <h1>
+
+        ${esc(
+          category.title
+        )}
+
+      </h1>
+
+
+      <p>
+
+        ${esc(
+          category.desc
+        )}
+
+      </p>
+
+    </div>
+
+
+
+    <!-- 入口列表 -->
+
+    <div class="content">
+
+      <div class="cards">
+
+
+        ${
+          category.links &&
+          category.links.length
+
+          ?
+
+
+          category.links
+            .map(
+
+              function(link, index){
+
+                /* 团购优惠：图片式跳转框（项目入口 / 项目介绍），整卡可点 */
+                if(category.id === "group"){
+
+                  const cls =
+                    index === 0
+                      ? "entry"
+                      : "intro";
+
+                  const icon =
+                    index === 0
+                      ? "🚪"
+                      : "📖";
+
+                  const url =
+                    link.url || "#";
+
+                  return `
+
+
+                    <div
+                      class="card img-jump ${cls}"
+                      data-idx="${index}"
+                      role="button"
+                      tabindex="0"
+                    >
+
+                      <div class="img-inner">
+
+                        <div class="img-icon">
+                          ${icon}
+                        </div>
+
+                        <div class="img-title">
+                          ${esc(
+                            link.title ||
+                            "入口"
+                          )}
+                        </div>
+
+                        <div class="img-desc">
+                          ${esc(
+                            link.desc ||
+                            ""
+                          )}
+                        </div>
+
+                      </div>
+
+                      <div class="img-arrow">
+                        ›
+                      </div>
+
+                    </div>
+
+
+                  `;
+
+                }
+
+
+                /* 仅"外卖优惠"使用右侧分块入口；
+                   其余栏目（流量卞等）整卡跳转，保持原版样式 */
+                if(category.id !== "takeout"){
+
+                  const plainUrl =
+                    link.url ||
+                    (link.actions &&
+                      link.actions[0] &&
+                      link.actions[0].url) ||
+                    "#";
+
+                  return `
+
+
+                    <a
+                      class="card link-card"
+                      href="${esc(plainUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+
+                      <div
+                        class="action-info"
+                      >
+
+                        <b>
+
+                          ${esc(
+                            link.title ||
+                            "链接入口"
+                          )}
+
+                        </b>
+
+
+                        <small>
+
+                          ${esc(
+                            link.desc ||
+                            "点击进入"
+                          )}　→
+
+                        </small>
+
+                      </div>
+
+                    </a>
+
+
+                  `;
+
+                }
+
+
+                /* 外卖霸王餐：带标题边框 + 三按钮 1:1:1 平分，按钮内入口N与说明堆叠 */
+                if(link.bawang){
+
+                  const bwcActs = link.actions || [];
+
+                  return `
+
+
+                    <div
+                      class="bwc-card"
+                    >
+
+                      <div
+                        class="bwc-head"
+                      >
+
+                        <div
+                          class="bwc-head-icon"
+                        >🥡</div>
+
+                        <div
+                          class="bwc-headtext"
+                        >
+
+                        <div
+                          class="bwc-title-row"
+                        >
+
+                          <div
+                            class="bwc-title"
+                          >${esc(
+                            link.title ||
+                            "外卖霸王餐"
+                          )}</div>
+
+                          ${
+                            link.hot
+                              ? `
+                          <span
+                            class="hot-tag"
+                          >HOT</span>`
+                              : ""
+                          }
+
+                        </div>
+
+                        <div
+                          class="bwc-sub"
+                        >${esc(
+                          link.sub ||
+                          "三个入口，福利任选"
+                        )}</div>
+
+                        </div>
+                      </div>
+
+
+                      <div
+                        class="bwc-actions"
+                      >
+
+                        ${
+                          bwcActs
+                            .map(
+
+                              function(a){
+
+                                return `
+
+
+                                  <a
+                                    class="bwc-btn"
+                                    href="${esc(
+                                      a.url ||
+                                      "#"
+                                    )}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="${esc(
+                                      a.label
+                                    )} ${esc(
+                                      a.desc
+                                    )}"
+                                  >
+
+                                    <span
+                                      class="bwc-label"
+                                    >${esc(
+                                      a.label
+                                    )}</span>
+
+                                    <span
+                                      class="bwc-desc"
+                                    >${esc(
+                                      a.desc ||
+                                      ""
+                                    )}</span>
+
+                                  </a>
+
+
+                                `;
+
+                              }
+
+                            )
+                            .join("")
+                        }
+
+                      </div>
+                    </div>
+                  `;
+
+                }
+
+
+                return `
+
+
+                                    <div
+                    class="card platform-card ${esc(link.theme || "")}"
+                  >
+
+                    <div
+                      class="platform-head"
+                    >
+
+                      <div
+                        class="platform-icon"
+                      >${iconFor(link.title)}</div>
+
+                      <div
+                        class="platform-headtext"
+                      >
+
+                        <div
+                          class="platform-title-row"
+                        >
+
+                          <div
+                            class="platform-title"
+                          >${esc(link.title)}</div>
+
+                          ${
+                            link.tag
+                              ? `
+                          <span
+                            class="platform-tag"
+                          >${esc(link.tag)}</span>`
+                              : ""
+                          }
+
+                        </div>
+
+                        <div
+                          class="platform-desc"
+                        >${esc(
+                          link.desc ||
+                          "点击下方入口进入"
+                        )}</div>
+
+                      </div>
+
+                    </div>
+
+
+                    <div
+                      class="platform-actions"
+                      data-count="${
+                        (link.actions || [])
+                          .length
+                      }"
+                    >
+
+                      ${
+                        (link.actions || [])
+                          .map(
+
+                            function(action){
+
+                              return `
+
+
+                                <a
+                                  class="p-btn"
+                                  href="${esc(
+                                    action.url ||
+                                    "#"
+                                  )}"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label="${esc(
+                                    link.title
+                                  )} ${esc(
+                                    action.label
+                                  )}"
+                                >
+
+                                  <span
+                                    class="p-emoji"
+                                  >↗</span>
+
+                                  ${esc(
+                                    action.label
+                                  )}
+
+                                </a>
+
+
+                              `;
+
+                            }
+
+                          )
+                          .join("")
+                      }
+
+                    </div>
+
+                  </div>
+                `;
+
+
+              }
+
+            )
+            .join("")
+
+
+          :
+
+
+          `
+
+            <div class="empty">
+
+              暂时没有入口
+
+            </div>
+
+          `
+
+        }
+
+
+      </div>
+
+    </div>
+
+
+  `;
+
+
+
+  /* -----------------------------------------------
+                    返回首页
+  ------------------------------------------------ */
+
+  document
+    .getElementById(
+      "backHome"
+    )
+    .addEventListener(
+
+      "click",
+
+      function(){
+
+        backAction();
+
+      }
+
+    );
+
+
+  /* 团购优惠图片卡：点击进入站内中转页（二级），支持返回 */
+  root
+    .querySelectorAll(".img-jump")
+    .forEach(
+
+      function(el){
+
+        el.addEventListener(
+
+          "click",
+
+          function(){
+
+            const idx = Number(
+              el.dataset.idx
+            );
+
+            const link =
+              category.links[idx];
+
+            if(link){
+
+              navigate({
+                level: "project",
+                categoryId: category.id,
+                link: link
+              });
+
+            }
+          }
+        );
+      }
+    );
+
+}
+
+
+
+/* =====================================================
+                    项目中转页（二级）
+===================================================== */
+
+/* 中转页内「前往项目」下方的附加说明框（数据驱动，可选） */
+function renderExtraLinks(link){
+
+  if(!link || !link.extras || !link.extras.length){
+    return "";
+  }
+
+  return link.extras
+    .map(
+
+      function(ex){
+
+        return (
+          '<a class="card img-jump intro" ' +
+          'href="' + esc(ex.url) + '" ' +
+          'target="_blank" rel="noopener noreferrer" ' +
+          'style="text-decoration:none;">' +
+            '<div class="img-inner">' +
+              '<div class="img-icon">📄</div>' +
+              '<div class="img-title">' + esc(ex.title || "说明") + '</div>' +
+              '<div class="img-desc">' + esc(ex.desc || "") + '</div>' +
+            '</div>' +
+            '<div class="img-arrow">›</div>' +
+          '</a>'
+        );
+      }
+    )
+    .join("");
+}
+
+
+function renderProject(categoryId, link){
+
+  const category =
+    NAV_DATA.categories.find(
+
+      function(item){
+
+        return item.id === categoryId;
+      }
+    );
+
+  const title =
+    (link && link.title) || "项目";
+
+  const desc =
+    (link && link.desc) || "";
+
+  const url =
+    (link && link.url) || "#";
+
+
+  root.innerHTML = `
+
+
+    <!-- 返回上一级（回到团购优惠） -->
+    <button
+      class="back"
+      type="button"
+      id="backBtn"
+    >
+      ← 返回
+    </button>
+
+
+    <div class="hero">
+      <h1>
+        ${esc(title)}
+      </h1>
+
+      <p>
+        ${esc(desc)}
+      </p>
+    </div>
+
+
+    <div class="content">
+      <div class="cards">
+
+
+        <a
+          class="card img-jump entry"
+          href="${esc(url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration:none;"
+        >
+
+          <div class="img-inner">
+            <div class="img-icon">🚀</div>
+            <div class="img-title">${esc(title)}</div>
+            <div class="img-desc">点击打开外部链接</div>
+          </div>
+
+          <div class="img-arrow">›</div>
+
+        </a>
+
+        ${renderExtraLinks(link)}
+
+      </div>
+    </div>
+
+  `;
+
+
+  document
+    .getElementById("backBtn")
+    .addEventListener(
+
+      "click",
+
+      function(){
+
+        backAction();
+      }
+    );
+}
+
+
+/* =====================================================
+                         启动
+===================================================== */
+
+render();
+
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+{
+  "site": {
+    "title": "我的导航",
+    "subtitle": "精选优惠 · 流量 · 变现入口"
+  },
+  "categories": [
+    {
+      "id": "takeout",
+      "title": "外卖优惠",
+      "desc": "美团、淘宝闪购、京东优惠入口",
+      "links": [
+        {
+          "bawang": true,
+          "title": "外卖霸王餐",
+          "sub": "三个入口，福利任选",
+          "hot": true,
+          "actions": [
+            {
+              "label": "入口1",
+              "desc": "返利高",
+              "url": "https://pan.quark.cn/s/aa7675059579"
+            },
+            {
+              "label": "入口2",
+              "desc": "审核快",
+              "url": "https://pan.quark.cn/s/dd4bdde99f23"
+            },
+            {
+              "label": "入口3",
+              "desc": "美团专属",
+              "url": "https://pan.quark.cn/s/ffbd50197e91"
+            }
+          ]
+        },
+        {
+          "title": "美团优惠",
+          "theme": "meituan",
+          "tag": "热门",
+          "desc": "选择对应入口进入",
+          "actions": [
+            {
+              "label": "入口1",
+              "url": "http://dpurl.cn/WxXdukYz"
+            },
+            {
+              "label": "入口2",
+              "url": "http://dpurl.cn/gQrwJt7z"
+            }
+          ]
+        },
+        {
+          "title": "淘宝闪购",
+          "theme": "taobao",
+          "tag": "热门",
+          "desc": "选择对应入口进入",
+          "actions": [
+            {
+              "label": "入口1",
+              "url": "https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?star_id=9249&slk_force_set_request=true&scene=c71035fe8c2d42a8aa68d6e2b895e26a"
+            },
+            {
+              "label": "入口2",
+              "url": "https://m.duanqu.com/?_ariver_appid=8251537&page=plugin-private%3A%2F%2F2021004134685665%2Fpages%2Ftaoke-guide%2Findex%3Ffrom%3Dminiapp.taobao%26channelInfo%3D%7B%22subSubChannel%22%3A%22miniapp.taobao.et%22%7D%26alsc_exsrc%3DES0006299852%26scene%3D5e8b8eadca36468c817c72e69ba898c1"
+            }
+          ]
+        },
+        {
+          "title": "京东红包",
+          "theme": "jd",
+          "tag": "红包",
+          "desc": "点击下方入口进入",
+          "actions": [
+            {
+              "label": "入口1",
+              "url": "https://u.jd.com/FaLXhoE"
+            },
+            {
+              "label": "入口2",
+              "url": "https://u.jd.com/F1Mru0U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "title": "团购优惠",
+      "desc": "团购券流转、寄售等入口",
+      "links": [
+        {
+          "title": "项目入口",
+          "desc": "点击进入团购优惠项目",
+          "url": "https://pan.quark.cn/s/8ba832fab373"
+        },
+        {
+          "title": "项目介绍",
+          "desc": "了解项目玩法与收益",
+          "url": "https://pan.quark.cn/s/ae8063cba8eb",
+          "extras": [
+            {
+              "title": "团购券说明",
+              "desc": "查看团购券使用说明",
+              "url": "https://docs.qq.com/document/DZWRVbWdZekdrQWtM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "title": "流量卞",
+      "desc": "流量卞、套餐等入口",
+      "links": []
+    }
+  ]
+}
